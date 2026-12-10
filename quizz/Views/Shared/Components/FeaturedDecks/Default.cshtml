@@ -1,0 +1,56 @@
+﻿@model IEnumerable<quizz.Models.Deck>
+
+<div class="product-grid-view row g-4">
+    @foreach (var deck in Model)
+    {
+        <div class="col-xl-4 col-lg-4 col-sm-6 deck-card-item" data-cat="@(deck.Topic?.Slug ?? "other")" data-title="@deck.Title.ToLowerInvariant()">
+            <div class="product-item">
+                <div class="product-img img-zoom-effect" style="background:linear-gradient(135deg,#f4f6e8,#e9edd0);height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+                    <span style="font-size:42px;font-weight:800;color:#6c7a1e;">@deck.BadgeText</span>
+                    <span class="badge bg-dark mt-2">@(deck.Topic?.Name ?? "Chủ đề")</span>
+                    <div class="product-add-action">
+                        <ul>
+                            <li>
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <a asp-controller="Student" asp-action="Practice" asp-route-id="@deck.Id" title="Luyện thẻ ghi nhớ">
+                                        <i class="pe-7s-bookmarks"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Account" asp-action="Login" title="Đăng nhập để học">
+                                        <i class="pe-7s-bookmarks"></i>
+                                    </a>
+                                }
+                            </li>
+                            <li>
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <a asp-controller="Student" asp-action="Exam" asp-route-id="@deck.Id" title="Làm bài thi">
+                                        <i class="pe-7s-note2"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Account" asp-action="Login" title="Đăng nhập để thi">
+                                        <i class="pe-7s-note2"></i>
+                                    </a>
+                                }
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <a class="product-name" asp-controller="Student" asp-action="Practice" asp-route-id="@deck.Id">@deck.Title</a>
+                    <div class="price-box pb-1">
+                        <span class="new-price">@deck.Questions.Count câu hỏi · @deck.DurationMinutes phút</span>
+                    </div>
+                    <div class="rating-box">
+                        <small class="text-muted">Giáo viên: @(deck.CreatedBy?.FullName ?? "Giáo viên")</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

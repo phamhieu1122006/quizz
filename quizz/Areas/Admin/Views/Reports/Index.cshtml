@@ -1,0 +1,40 @@
+﻿@model IEnumerable<quizz.Models.ErrorReport>
+@{
+    ViewData["Title"] = "Quản lý báo lỗi";
+}
+
+<div class="card">
+    <div class="card-header"><h3 class="card-title">Danh sách báo lỗi</h3></div>
+    <div class="card-body table-responsive p-0">
+        <table class="table table-hover">
+            <thead><tr><th>Tiêu đề &amp; Nội dung</th><th>Người báo</th><th>Bộ đề</th><th>Trạng thái</th><th>Xử lý</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><strong>@r.Title</strong><br /><small class="text-muted">@r.Description</small></td>
+                        <td>@(r.Reporter?.FullName ?? "-")</td>
+                        <td>@(r.Deck?.Title ?? "-")</td>
+                        <td><span class="badge @(r.Status == quizz.Models.ReportStatus.Resolved ? "badge-success" : "badge-warning")">@r.Status</span></td>
+                        <td>
+                            @if (r.Status == quizz.Models.ReportStatus.Pending)
+                            {
+                                <form asp-action="Resolve" method="post" class="form-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <input type="text" name="adminNote" class="form-control form-control-sm mr-1" placeholder="Ghi chú…" />
+                                    <button type="submit" class="btn btn-success btn-sm mr-1">Đã sửa</button>
+                                    <button type="submit" name="ignore" value="true" class="btn btn-secondary btn-sm">Bỏ qua</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <small class="text-muted">Đã đóng</small>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

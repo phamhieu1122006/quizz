@@ -1,0 +1,87 @@
+/* CardNest – trang làm bài thi (exam.html) và trang tạo đề thi (exam-form.html) */
+.exam-body { background: var(--bg-alt); min-height: 100vh; }
+
+/* ---------- Thanh trên cùng ---------- */
+.exam-top { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--line); }
+.exam-top-inner { display: flex; align-items: center; gap: 16px; min-height: 68px; }
+.exam-title { flex: 1; min-width: 0; }
+.exam-title h1 { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.exam-title small { color: var(--muted); }
+.timer {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--bg-alt);
+  font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; transition: .3s;
+}
+.timer.warn { background: #fff1d6; color: #9a6200; }
+.timer.danger { background: #fde2e3; color: #b42328; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.05); } }
+
+/* ---------- Bố cục làm bài ---------- */
+.exam-layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; padding: 28px 0 48px; align-items: start; }
+.q-card { padding: 28px; }
+.q-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.q-no { font-weight: 800; color: var(--primary); }
+.flag-btn { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; transition: .2s; }
+.flag-btn:hover { border-color: #f0a500; }
+.flag-btn.on { background: #fff1d6; border-color: #f0a500; color: #9a6200; }
+.q-text { font-size: 1.3rem; line-height: 1.45; margin-bottom: 22px; }
+.option { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; margin-bottom: 10px; transition: .15s; background: #fff; }
+.option:hover { border-color: var(--primary); }
+.option.selected { border-color: var(--primary); background: #f3f0ff; }
+.option .key { width: 30px; height: 30px; border-radius: 50%; background: var(--bg-alt); display: grid; place-items: center; font-weight: 700; flex-shrink: 0; transition: .15s; }
+.option.selected .key { background: var(--primary); color: #fff; }
+.q-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+.q-actions .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.hint { color: var(--muted); font-size: .82rem; margin-top: 16px; }
+
+.side-card { position: sticky; top: 88px; }
+.side-card h2 { font-size: 1.05rem; margin-bottom: 4px; }
+.nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0; }
+.nav-btn { aspect-ratio: 1; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font: inherit; font-weight: 700; cursor: pointer; position: relative; transition: .15s; }
+.nav-btn:hover { border-color: var(--primary); }
+.nav-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+.nav-btn.flagged::after { content: "🚩"; position: absolute; top: -9px; right: -6px; font-size: .75rem; }
+.nav-btn.current { outline: 3px solid var(--accent); outline-offset: 2px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-bottom: 16px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 5px; border: 1.5px solid var(--line); }
+.legend i.a { background: var(--primary); border-color: var(--primary); }
+.legend i.c { border-color: var(--accent); background: #fff; }
+
+/* ---------- Modal ---------- */
+.modal { position: fixed; inset: 0; background: rgba(15,12,40,.55); display: grid; place-items: center; z-index: 100; padding: 20px; }
+.modal[hidden] { display: none; }
+.modal-box { background: #fff; border-radius: 20px; padding: 28px; width: min(440px, 100%); box-shadow: var(--shadow); animation: fade .2s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.modal-box h2 { margin-bottom: 8px; }
+.modal-box ul { list-style: none; margin: 14px 0 20px; display: grid; gap: 8px; }
+.modal-box li { display: flex; justify-content: space-between; padding: 10px 14px; background: var(--bg-alt); border-radius: 10px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.score-big { text-align: center; margin: 10px 0 6px; }
+.score-big strong { display: block; font-size: 3.2rem; line-height: 1; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Trang tạo đề ---------- */
+.form-page { display: grid; grid-template-columns: 1fr 300px; gap: 24px; padding: 28px 0 48px; align-items: start; }
+.form-main { display: grid; gap: 24px; min-width: 0; }
+.field input[type="number"], .field input[type="datetime-local"] {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; outline: none; background: #fff;
+}
+.field input[type="number"]:focus, .field input[type="datetime-local"]:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(108,76,241,.12); }
+.field.invalid input, .field.invalid select { border-color: var(--danger); }
+.summary-card { position: sticky; top: 88px; display: grid; gap: 14px; }
+.sum-row { display: flex; justify-content: space-between; padding: 10px 14px; background: var(--bg-alt); border-radius: 10px; }
+.random-box { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 14px; background: var(--bg-alt); border-radius: 14px; margin-bottom: 16px; }
+.random-box label { display: grid; gap: 4px; font-size: .82rem; font-weight: 600; }
+.random-box input { width: 80px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; }
+.bank-table td:first-child, .bank-table th:first-child { width: 40px; }
+.bank-table input[type="checkbox"] { accent-color: var(--primary); width: 17px; height: 17px; }
+.form-error { color: var(--danger); font-weight: 600; font-size: .9rem; min-height: 1.2em; }
+
+@media (max-width: 960px) {
+  .exam-layout, .form-page { grid-template-columns: 1fr; }
+  .side-card, .summary-card { position: static; }
+}
+@media (max-width: 560px) {
+  .q-card { padding: 20px; }
+  .q-text { font-size: 1.15rem; }
+  .exam-top-inner { flex-wrap: wrap; padding: 10px 0; }
+  .exam-title { flex-basis: 100%; order: 3; }
+}

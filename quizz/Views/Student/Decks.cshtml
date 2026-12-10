@@ -1,0 +1,40 @@
+﻿@model IEnumerable<quizz.Models.Deck>
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Luyện tập & Bài thi";
+    var topics = ViewBag.Topics as List<quizz.Models.Topic> ?? new List<quizz.Models.Topic>();
+    string? selectedTopic = ViewBag.SelectedTopic;
+}
+
+<div class="card">
+    <div class="card-head">
+        <h2>Bộ đề công khai</h2>
+        <div class="chips">
+            <a asp-action="Decks" class="chip @(string.IsNullOrEmpty(selectedTopic) ? "active" : "")">Tất cả</a>
+            @foreach (var t in topics)
+            {
+                <a asp-action="Decks" asp-route-topic="@t.Slug" class="chip @(selectedTopic == t.Slug ? "active" : "")">@t.Name</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="cards-grid">
+    @foreach (var d in Model)
+    {
+        <div class="item-card">
+            <span class="tag info" style="width:fit-content;">@(d.Topic?.Name ?? "Chung")</span>
+            <h3>@d.Title</h3>
+            <p>@(d.Description ?? "Bộ thẻ ôn tập và trắc nghiệm")</p>
+            <div class="meta">
+                <span>❓ @d.Questions.Count câu</span>
+                <span>⏱ @d.DurationMinutes phút</span>
+            </div>
+            <div class="actions" style="margin-top:8px;">
+                <a asp-action="Practice" asp-route-id="@d.Id" class="btn btn-soft btn-sm">🗂️ Luyện thẻ</a>
+                <a asp-action="Exam" asp-route-id="@d.Id" class="btn btn-primary btn-sm">📝 Làm bài thi</a>
+            </div>
+        </div>
+    }
+</div>
+

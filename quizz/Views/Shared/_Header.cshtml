@@ -1,0 +1,139 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using quizz.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var currentUser = SignInManager.IsSignedIn(User) ? await UserManager.GetUserAsync(User) : null;
+}
+
+<header class="main-header_area position-relative">
+    <div class="header-top border-bottom d-none d-md-block">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-6">
+                    <div class="header-top-left">
+                        <ul class="dropdown-wrap text-matterhorn">
+                            <li>Hệ thống học thẻ ghi nhớ &amp; thi trắc nghiệm thông minh</li>
+                            <li>Hỗ trợ: <a href="mailto:support@cardnest.vn">support@cardnest.vn</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="header-top-right text-matterhorn">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <p class="shipping mb-0">Xin chào <span>@(currentUser?.FullName ?? User.Identity?.Name)</span> · @(currentUser?.XP ?? 0) XP ⚡</p>
+                        }
+                        else
+                        {
+                            <p class="shipping mb-0">Học miễn phí – <span>Chấm điểm tự động</span> &amp; nhận huy hiệu</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-middle py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-12">
+                    <div class="header-middle-wrap">
+                        <a asp-area="" asp-controller="Home" asp-action="Index" class="header-logo" style="font-size:26px;font-weight:800;color:#222;text-decoration:none;display:flex;align-items:center;gap:8px;">
+                            <span style="display:inline-flex;width:36px;height:36px;border-radius:10px;background:#bac34e;color:#fff;align-items:center;justify-content:center;font-weight:800;">C</span>
+                            CardNest
+                        </a>
+                        <div class="header-search-area d-none d-lg-block">
+                            <form asp-area="" asp-controller="Home" asp-action="Index" method="get" class="header-searchbox" id="harmicSearchForm">
+                                <input class="input-field" type="text" id="searchInput" placeholder="Tìm bộ thẻ: tiếng Anh, giải tích, cấu trúc dữ liệu…" />
+                                <button class="btn btn-outline-whisper btn-primary-hover" type="submit"><i class="pe-7s-search"></i></button>
+                            </form>
+                        </div>
+                        <div class="header-right">
+                            <ul>
+                                <li class="dropdown d-none d-md-block">
+                                    <button class="btn btn-link dropdown-toggle ht-btn p-0" type="button" id="settingButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="pe-7s-users"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="settingButton">
+                                        @if (SignInManager.IsSignedIn(User))
+                                        {
+                                            if (User.IsInRole("Admin"))
+                                            {
+                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="Home" asp-action="Index">Quản trị (Admin)</a></li>
+                                            }
+                                            else if (User.IsInRole("Teacher"))
+                                            {
+                                                <li><a class="dropdown-item" asp-area="" asp-controller="Teacher" asp-action="Index">Bảng điều khiển GV</a></li>
+                                            }
+                                            else
+                                            {
+                                                <li><a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="Index">Góc học tập</a></li>
+                                            }
+                                            <li>
+                                                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="dropdown-item text-danger">Đăng xuất</button>
+                                                </form>
+                                            </li>
+                                        }
+                                        else
+                                        {
+                                            <li><a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                                            <li><a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Register">Đăng ký</a></li>
+                                        }
+                                    </ul>
+                                </li>
+                                <li class="mobile-menu_wrap d-block d-lg-none">
+                                    <a href="#mobileMenu" class="mobile-menu_btn toolbar-btn pl-0"><i class="pe-7s-menu"></i></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-header header-sticky" data-bg-color="#bac34e">
+        <div class="container">
+            <div class="main-header_nav position-relative">
+                <div class="row align-items-center">
+                    <div class="col-lg-12 d-none d-lg-block">
+                        <div class="main-menu">
+                            <nav class="main-nav">
+                                <ul>
+                                    <li><a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                                    <li><a href="/#decks">Bộ thẻ nổi bật</a></li>
+                                    <li><a href="/#features">Tính năng</a></li>
+                                    @if (SignInManager.IsSignedIn(User))
+                                    {
+                                        if (User.IsInRole("Admin"))
+                                        {
+                                            <li><a asp-area="Admin" asp-controller="Home" asp-action="Index">Trang quản trị (Admin)</a></li>
+                                        }
+                                        else if (User.IsInRole("Teacher"))
+                                        {
+                                            <li><a asp-area="" asp-controller="Teacher" asp-action="Index">Quản lý lớp &amp; đề thi</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li><a asp-area="" asp-controller="Student" asp-action="Index">Góc học tập</a></li>
+                                            <li><a asp-area="" asp-controller="Student" asp-action="Decks">Luyện tập &amp; Thi</a></li>
+                                            <li><a asp-area="" asp-controller="Student" asp-action="History">XP &amp; Huy hiệu</a></li>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <li><a asp-area="" asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                                        <li><a asp-area="" asp-controller="Account" asp-action="Register">Đăng ký</a></li>
+                                    }
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

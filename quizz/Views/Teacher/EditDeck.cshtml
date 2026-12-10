@@ -1,0 +1,72 @@
+﻿@model quizz.Models.Deck
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Soạn câu hỏi – " + Model.Title;
+}
+
+<div class="card">
+    <div class="card-head">
+        <div>
+            <h2>@Model.Title</h2>
+            <p class="sub">Chủ đề: @(Model.Topic?.Name ?? "-") · @Model.DurationMinutes phút · Trạng thái: @Model.Status</p>
+        </div>
+        <a asp-action="Decks" class="btn btn-soft btn-sm">← Danh sách bộ đề</a>
+    </div>
+
+    <form asp-action="AddQuestion" method="post" class="form-grid" style="margin-top:14px;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="deckId" value="@Model.Id" />
+        <label class="field full"><span>Nội dung câu hỏi</span><textarea name="content" required placeholder="Nhập câu hỏi trắc nghiệm…"></textarea></label>
+        <label class="field"><span>Đáp án A</span><input type="text" name="optionA" required /></label>
+        <label class="field"><span>Đáp án B</span><input type="text" name="optionB" required /></label>
+        <label class="field"><span>Đáp án C</span><input type="text" name="optionC" /></label>
+        <label class="field"><span>Đáp án D</span><input type="text" name="optionD" /></label>
+        <label class="field">
+            <span>Đáp án đúng</span>
+            <select name="correctIndex">
+                <option value="1">A</option>
+                <option value="2">B</option>
+                <option value="3">C</option>
+                <option value="4">D</option>
+            </select>
+        </label>
+        <label class="field">
+            <span>Độ khó</span>
+            <select name="difficulty">
+                <option value="0">Dễ</option>
+                <option value="1">Trung bình</option>
+                <option value="2">Khó</option>
+            </select>
+        </label>
+        <label class="field full"><span>Giải thích (hiển thị khi luyện thẻ)</span><input type="text" name="explanation" placeholder="Giải thích ngắn gọn…" /></label>
+        <div class="full"><button type="submit" class="btn btn-primary">+ Thêm câu hỏi</button></div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Danh sách câu hỏi (@Model.Questions.Count)</h2>
+    <div class="table-wrap" style="margin-top:10px;">
+        <table>
+            <thead><tr><th>#</th><th>Câu hỏi</th><th>Đáp án</th><th>Độ khó</th></tr></thead>
+            <tbody>
+                @foreach (var q in Model.Questions)
+                {
+                    <tr>
+                        <td>@q.OrderIndex</td>
+                        <td><strong>@q.Content</strong><br /><small style="color:var(--muted);">@q.Explanation</small></td>
+                        <td>
+                            @foreach (var opt in q.Options)
+                            {
+                                <div style="font-size:12px;@(opt.IsCorrect ? "color:var(--ok);font-weight:700;" : "color:var(--muted);")">
+                                    @(opt.IsCorrect ? "✓" : "•") @opt.Text
+                                </div>
+                            }
+                        </td>
+                        <td><span class="tag info">@q.Difficulty</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

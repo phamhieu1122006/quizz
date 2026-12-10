@@ -1,0 +1,94 @@
+﻿@model IEnumerable<quizz.Models.Question>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý câu hỏi & đáp án";
+    var decks = ViewBag.Decks as List<quizz.Models.Deck> ?? new List<quizz.Models.Deck>();
+    int? selectedDeckId = ViewBag.SelectedDeckId;
+}
+
+<div class="card">
+    <h2>Thêm câu hỏi trắc nghiệm</h2>
+    <form asp-action="CreateQuestion" method="post" class="form-grid" style="margin-top:12px;">
+        @Html.AntiForgeryToken()
+        <label class="field">
+            <span>Bộ đề</span>
+            <select name="deckId">
+                @foreach (var d in decks)
+                {
+                    <option value="@d.Id" selected="@(selectedDeckId == d.Id)">@d.Title</option>
+                }
+            </select>
+        </label>
+        <label class="field">
+            <span>Độ khó</span>
+            <select name="difficulty">
+                <option value="0">Dễ</option>
+                <option value="1">Trung bình</option>
+                <option value="2">Khó</option>
+            </select>
+        </label>
+        <label class="field full"><span>Nội dung câu hỏi</span><textarea name="content" required placeholder="Nhập câu hỏi…"></textarea></label>
+        <label class="field"><span>Đáp án A</span><input type="text" name="optionA" required /></label>
+        <label class="field"><span>Đáp án B</span><input type="text" name="optionB" required /></label>
+        <label class="field"><span>Đáp án C</span><input type="text" name="optionC" /></label>
+        <label class="field"><span>Đáp án D</span><input type="text" name="optionD" /></label>
+        <label class="field">
+            <span>Đáp án đúng</span>
+            <select name="correctIndex">
+                <option value="1">A</option>
+                <option value="2">B</option>
+                <option value="3">C</option>
+                <option value="4">D</option>
+            </select>
+        </label>
+        <label class="field"><span>Giải thích (mặt sau thẻ)</span><input type="text" name="explanation" placeholder="Giải thích đáp án…" /></label>
+        <div class="full"><button type="submit" class="btn btn-primary">Thêm câu hỏi</button></div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-head">
+        <h2>Ngân hàng câu hỏi (@Model.Count())</h2>
+        <form method="get" class="toolbar">
+            <select name="deckId" onchange="this.form.submit()">
+                <option value="">Tất cả bộ đề</option>
+                @foreach (var d in decks)
+                {
+                    <option value="@d.Id" selected="@(selectedDeckId == d.Id)">@d.Title</option>
+                }
+            </select>
+        </form>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Câu hỏi</th><th>Bộ đề</th><th>Đáp án</th><th>Độ khó</th><th>Thao tác</th></tr></thead>
+            <tbody>
+                @foreach (var q in Model)
+                {
+                    <tr>
+                        <td><strong>@q.Content</strong><br /><small style="color:var(--muted);">@q.Explanation</small></td>
+                        <td>@(q.Deck?.Title ?? "-")</td>
+                        <td>
+                            @foreach (var opt in q.Options)
+                            {
+                                <div style="font-size:12px;@(opt.IsCorrect ? "color:var(--ok);font-weight:700;" : "color:var(--muted);")">
+                                    @(opt.IsCorrect ? "✓" : "•") @opt.Text
+                                </div>
+                            }
+                        </td>
+                        <td><span class="tag info">@q.Difficulty</span></td>
+                        <td>
+                            <form asp-action="DeleteQuestion" method="post" onsubmit="return confirm('Xóa câu hỏi này?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@q.Id" />
+                                <input type="hidden" name="deckId" value="@selectedDeckId" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<quizz.Models.ClassMember>
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Lớp học của tôi";
+}
+
+<div class="card">
+    <h2>Tham gia lớp học bằng mã</h2>
+    <form asp-action="JoinClass" method="post" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        @Html.AntiForgeryToken()
+        <input type="text" name="joinCode" placeholder="Nhập mã lớp (ví dụ: K18A26)" required style="padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;min-width:240px;text-transform:uppercase;" />
+        <button type="submit" class="btn btn-primary">Tham gia lớp</button>
+    </form>
+</div>
+
+<div class="cards-grid">
+    @foreach (var m in Model)
+    {
+        var c = m.Classroom!;
+        <div class="item-card">
+            <h3>@c.Name</h3>
+            <p>Giáo viên: @(c.Teacher?.FullName ?? "-")</p>
+            <div class="meta">
+                <span>🔑 @c.JoinCode</span>
+                <span>📝 @c.Assignments.Count bài giao</span>
+            </div>
+            @if (c.Assignments.Any())
+            {
+                <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+                    @foreach (var a in c.Assignments)
+                    {
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;background:#f8fafc;border-radius:8px;font-size:13px;">
+                            <span>@(a.Deck?.Title ?? "-")</span>
+                            <a asp-action="Exam" asp-route-id="@a.DeckId" asp-route-classroomId="@c.Id" class="btn btn-primary btn-sm">Làm bài</a>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+

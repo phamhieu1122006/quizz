@@ -1,0 +1,59 @@
+﻿@model IEnumerable<quizz.Models.Deck>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý bộ đề";
+    var topics = ViewBag.Topics as List<quizz.Models.Topic> ?? new List<quizz.Models.Topic>();
+}
+
+<div class="card">
+    <h2>Tạo bộ đề mới</h2>
+    <form asp-action="CreateDeck" method="post" class="form-grid" style="margin-top:12px;">
+        @Html.AntiForgeryToken()
+        <label class="field"><span>Tên bộ đề</span><input type="text" name="title" required placeholder="Nhập tên bộ đề…" /></label>
+        <label class="field">
+            <span>Chủ đề</span>
+            <select name="topicId">
+                @foreach (var t in topics)
+                {
+                    <option value="@t.Id">@t.Name</option>
+                }
+            </select>
+        </label>
+        <label class="field"><span>Thời gian (phút)</span><input type="number" name="durationMinutes" value="30" min="5" max="180" /></label>
+        <label class="field"><span>Ký hiệu thẻ</span><input type="text" name="badgeText" value="Q" maxlength="6" /></label>
+        <label class="field full"><span>Mô tả</span><input type="text" name="description" placeholder="Mô tả nội dung bộ đề…" /></label>
+        <div class="full"><button type="submit" class="btn btn-primary">Tạo bộ đề</button></div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Tất cả bộ đề</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Bộ đề</th><th>Chủ đề</th><th>Người tạo</th><th>Số câu</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td><strong>@d.Title</strong></td>
+                        <td>@(d.Topic?.Name ?? "-")</td>
+                        <td>@(d.CreatedBy?.FullName ?? "-")</td>
+                        <td>@d.Questions.Count</td>
+                        <td><span class="tag @(d.Status == quizz.Models.DeckStatus.Approved ? "ok" : d.Status == quizz.Models.DeckStatus.PendingApproval ? "warn" : "gray")">@d.Status</span></td>
+                        <td>
+                            <div class="actions">
+                                <a asp-action="Questions" asp-route-deckId="@d.Id" class="btn btn-soft btn-sm">Câu hỏi</a>
+                                <form asp-action="DeleteDeck" method="post" onsubmit="return confirm('Xóa bộ đề này?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@d.Id" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

@@ -1,0 +1,70 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using quizz.Models
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+    var displayName = currentUser?.FullName ?? User.Identity?.Name ?? "Admin";
+    var initial = string.IsNullOrWhiteSpace(displayName) ? "A" : displayName.Trim()[0].ToString().ToUpper();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – Admin CardNest</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="dash-body" data-role="admin">
+<div class="dash">
+    <aside class="sidebar" id="sidebar">
+        <a asp-controller="Home" asp-action="Index" class="logo"><span class="logo-mark">C</span>CardNest</a>
+        <div class="side-label">Quản trị hệ thống</div>
+        <a asp-controller="Admin" asp-action="Index" class="side-link @(currentAction == "Index" ? "active" : "")">🏠 Dashboard</a>
+        <a asp-controller="Admin" asp-action="Users" class="side-link @(currentAction == "Users" ? "active" : "")">👥 Quản lý tài khoản</a>
+        <a asp-controller="Admin" asp-action="Topics" class="side-link @(currentAction == "Topics" ? "active" : "")">🏷️ Quản lý chủ đề</a>
+        <a asp-controller="Admin" asp-action="Decks" class="side-link @(currentAction == "Decks" ? "active" : "")">📝 Quản lý bộ đề</a>
+        <a asp-controller="Admin" asp-action="Questions" class="side-link @(currentAction == "Questions" ? "active" : "")">❓ Câu hỏi &amp; Đáp án</a>
+        <a asp-controller="Admin" asp-action="ApproveDecks" class="side-link @(currentAction == "ApproveDecks" ? "active" : "")">✅ Duyệt bộ đề</a>
+        <a asp-controller="Admin" asp-action="Reports" class="side-link @(currentAction == "Reports" ? "active" : "")">🚩 Quản lý báo lỗi</a>
+        <form asp-controller="Account" asp-action="Logout" method="post" style="margin-top:auto;">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="side-link logout" style="width:100%;border:none;background:none;text-align:left;cursor:pointer;">🚪 Đăng xuất</button>
+        </form>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="dash-main">
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+            <h1 id="pageTitle">@ViewData["Title"]</h1>
+            <span class="role-tag">Admin</span>
+            <div class="avatar" title="@displayName">@initial</div>
+        </header>
+
+        <main class="content">
+            @if (TempData["Success"] != null)
+            {
+                <div class="card" style="border-left:4px solid var(--ok);margin-bottom:16px;padding:12px 16px;">
+                    <strong>✓</strong> @TempData["Success"]
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="card" style="border-left:4px solid var(--bad);margin-bottom:16px;padding:12px 16px;">
+                    <strong>!</strong> @TempData["Error"]
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Chatbot")
+<script src="~/js/dashboard.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

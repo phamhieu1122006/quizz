@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – CardNest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body" data-role="admin">
+<div class="dash">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="logo"><span class="logo-mark">C</span>CardNest</a>
+    <div class="side-label">Quản trị</div>
+    <a href="#dashboard" class="side-link" data-panel="dashboard">🏠 Dashboard</a>
+    <a href="#users" class="side-link" data-panel="users">👥 Quản lý người dùng</a>
+    <a href="#exams" class="side-link" data-panel="exams">📝 Quản lý đề thi</a>
+    <a href="#questions" class="side-link" data-panel="questions">❓ Quản lý câu hỏi</a>
+    <a href="#classes" class="side-link" data-panel="classes">🏫 Quản lý lớp</a>
+    <a href="#stats" class="side-link" data-panel="stats">📊 Thống kê hệ thống</a>
+    <a href="#config" class="side-link" data-panel="config">⚙️ Cấu hình</a>
+    <a href="login.html" class="side-link logout" data-logout>🚪 Đăng xuất</a>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="dash-main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <span class="role-tag">Admin</span>
+      <div class="avatar">A</div>
+    </header>
+
+    <main class="content">
+
+      <!-- Dashboard -->
+      <section class="panel" id="panel-dashboard" data-title="Dashboard">
+        <div class="card welcome">
+          <h2>Tổng quan hệ thống</h2>
+          <p>Mọi hoạt động của CardNest trong một màn hình.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><div class="ico">👥</div><div><strong>1,254</strong><span>Người dùng</span></div></div>
+          <div class="stat"><div class="ico">📝</div><div><strong>186</strong><span>Đề thi</span></div></div>
+          <div class="stat"><div class="ico">❓</div><div><strong>5,430</strong><span>Câu hỏi</span></div></div>
+          <div class="stat"><div class="ico">🏫</div><div><strong>32</strong><span>Lớp học</span></div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h2>Lượt làm bài 7 ngày qua</h2>
+            <p class="sub">Số bài nộp mỗi ngày</p>
+            <div class="bars" data-values="120,180,150,220,260,90,70" data-labels="T2,T3,T4,T5,T6,T7,CN"></div>
+          </div>
+          <div class="card">
+            <h2>Hoạt động gần đây</h2>
+            <ul class="timeline">
+              <li><span class="dot"></span><div><strong>Người dùng mới</strong><br><small>Lê Khánh Linh đăng ký</small></div><small>5 phút</small></li>
+              <li><span class="dot"></span><div><strong>Đề thi mới</strong><br><small>Cô Thu Hà tạo "Chương 3"</small></div><small>1 giờ</small></li>
+              <li><span class="dot"></span><div><strong>Khóa tài khoản</strong><br><small>Admin khóa user spam01</small></div><small>3 giờ</small></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Người dùng -->
+      <section class="panel" id="panel-users" data-title="Quản lý người dùng" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Người dùng</h2>
+            <div class="toolbar">
+              <input type="text" placeholder="Tìm tên hoặc email…" data-filter="userTable">
+              <select data-filter="userTable"><option value="">Mọi vai trò</option><option>Học sinh</option><option>Giáo viên</option><option>Admin</option></select>
+              <button class="btn btn-primary btn-sm" data-toast="Mở form thêm người dùng">+ Thêm</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="userTable">
+              <thead><tr><th>Người dùng</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody>
+                <tr><td><div class="user-cell"><div class="avatar" data-initials="Minh Anh">M</div>Nguyễn Minh Anh</div></td><td>minhanh@email.com</td><td><span class="tag info">Học sinh</span></td><td><span class="tag ok">Hoạt động</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa người dùng">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Khóa tài khoản này?" data-done="Đã khóa tài khoản">Khóa</button></div></td></tr>
+                <tr><td><div class="user-cell"><div class="avatar" data-initials="Thu Hà">H</div>Trần Thu Hà</div></td><td>thuha@school.edu.vn</td><td><span class="tag warn">Giáo viên</span></td><td><span class="tag ok">Hoạt động</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa người dùng">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Khóa tài khoản này?" data-done="Đã khóa tài khoản">Khóa</button></div></td></tr>
+                <tr><td><div class="user-cell"><div class="avatar" data-initials="Quốc Huy">H</div>Trần Quốc Huy</div></td><td>huy@email.com</td><td><span class="tag info">Học sinh</span></td><td><span class="tag bad">Bị khóa</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa người dùng">Sửa</button><button class="btn btn-soft btn-sm" data-confirm="Mở khóa tài khoản này?" data-done="Đã mở khóa">Mở khóa</button></div></td></tr>
+                <tr><td><div class="user-cell"><div class="avatar">A</div>Quản trị viên</div></td><td>admin@cardnest.vn</td><td><span class="tag gray">Admin</span></td><td><span class="tag ok">Hoạt động</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa người dùng">Sửa</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Đề thi -->
+      <section class="panel" id="panel-exams" data-title="Quản lý đề thi" hidden>
+        <div class="card">
+          <div class="card-head"><h2>Tất cả đề thi</h2><input type="text" class="toolbar" style="padding:10px 14px;border:1.5px solid var(--line);border-radius:12px" placeholder="Tìm đề thi…" data-filter="aExamTable"></div>
+          <div class="table-wrap">
+            <table id="aExamTable">
+              <thead><tr><th>Tên đề</th><th>Giáo viên</th><th>Lớp</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody>
+                <tr><td>Giữa kỳ Giải tích 1</td><td>Trần Thu Hà</td><td>K18A</td><td><span class="tag ok">Đang mở</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Xem chi tiết">Xem</button><button class="btn btn-danger btn-sm" data-confirm="Xóa đề thi?" data-done="Đã xóa">Xóa</button></div></td></tr>
+                <tr><td>Kiểm tra Unit 5</td><td>Phạm Văn Nam</td><td>K18B</td><td><span class="tag gray">Đã đóng</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Xem chi tiết">Xem</button><button class="btn btn-danger btn-sm" data-confirm="Xóa đề thi?" data-done="Đã xóa">Xóa</button></div></td></tr>
+                <tr><td>Chương 3 – Đồ thị</td><td>Trần Thu Hà</td><td>K19A</td><td><span class="tag warn">Chờ duyệt</span></td><td><div class="actions"><button class="btn btn-primary btn-sm" data-toast="Đã duyệt đề thi">Duyệt</button><button class="btn btn-danger btn-sm" data-confirm="Từ chối đề thi?" data-done="Đã từ chối">Từ chối</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Câu hỏi -->
+      <section class="panel" id="panel-questions" data-title="Quản lý câu hỏi" hidden>
+        <div class="card">
+          <div class="card-head"><h2>Toàn bộ ngân hàng câu hỏi</h2><input type="text" class="toolbar" style="padding:10px 14px;border:1.5px solid var(--line);border-radius:12px" placeholder="Tìm câu hỏi…" data-filter="aQTable"></div>
+          <div class="table-wrap">
+            <table id="aQTable">
+              <thead><tr><th>Câu hỏi</th><th>Môn</th><th>Người tạo</th><th>Độ khó</th><th>Thao tác</th></tr></thead>
+              <tbody>
+                <tr><td>Đạo hàm của sin(x) là gì?</td><td>Toán</td><td>Thu Hà</td><td><span class="tag ok">Dễ</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa câu hỏi">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa câu hỏi?" data-done="Đã xóa">Xóa</button></div></td></tr>
+                <tr><td>Độ phức tạp của tìm kiếm nhị phân?</td><td>Tin học</td><td>Văn Nam</td><td><span class="tag warn">Trung bình</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa câu hỏi">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa câu hỏi?" data-done="Đã xóa">Xóa</button></div></td></tr>
+                <tr><td>Thì hiện tại hoàn thành tiếp diễn</td><td>Tiếng Anh</td><td>Thu Hà</td><td><span class="tag bad">Khó</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa câu hỏi">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa câu hỏi?" data-done="Đã xóa">Xóa</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lớp -->
+      <section class="panel" id="panel-classes" data-title="Quản lý lớp" hidden>
+        <div class="card">
+          <div class="card-head"><h2>Danh sách lớp</h2><button class="btn btn-primary btn-sm" data-toast="Mở form tạo lớp">+ Tạo lớp</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mã lớp</th><th>Giáo viên phụ trách</th><th>Sĩ số</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody>
+                <tr><td>CNTT-K18A</td><td>Trần Thu Hà</td><td>40</td><td><span class="tag ok">Đang học</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa lớp">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa lớp?" data-done="Đã xóa lớp">Xóa</button></div></td></tr>
+                <tr><td>CNTT-K18B</td><td>Phạm Văn Nam</td><td>38</td><td><span class="tag ok">Đang học</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa lớp">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa lớp?" data-done="Đã xóa lớp">Xóa</button></div></td></tr>
+                <tr><td>CNTT-K17A</td><td>Trần Thu Hà</td><td>35</td><td><span class="tag gray">Đã kết thúc</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa lớp">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa lớp?" data-done="Đã xóa lớp">Xóa</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Thống kê hệ thống -->
+      <section class="panel" id="panel-stats" data-title="Thống kê hệ thống" hidden>
+        <div class="stats-grid">
+          <div class="stat"><div class="ico">🧑‍🎓</div><div><strong>1,120</strong><span>Học sinh</span></div></div>
+          <div class="stat"><div class="ico">👩‍🏫</div><div><strong>38</strong><span>Giáo viên</span></div></div>
+          <div class="stat"><div class="ico">📤</div><div><strong>9,860</strong><span>Lượt nộp bài</span></div></div>
+          <div class="stat"><div class="ico">🟢</div><div><strong>99.9%</strong><span>Uptime</span></div></div>
+        </div>
+        <div class="two-col">
+          <div class="card"><h2>Người dùng mới theo tháng</h2><p class="sub">6 tháng gần nhất</p><div class="bars" data-values="80,110,140,190,230,310" data-labels="T5,T6,T7,T8,T9,T10"></div></div>
+          <div class="card"><h2>Đề thi theo môn</h2><p class="sub">Số lượng</p><div class="bars" data-values="52,44,38,29,23" data-labels="Toán,Anh,Tin,Lý,Hóa"></div></div>
+        </div>
+      </section>
+
+      <!-- Cấu hình -->
+      <section class="panel" id="panel-config" data-title="Cấu hình" hidden>
+        <div class="card">
+          <h2>Cấu hình chung</h2>
+          <form class="form-grid" data-toast-submit="Đã lưu cấu hình hệ thống" style="margin-top:14px">
+            <label class="field"><span>Tên hệ thống</span><input type="text" value="CardNest"></label>
+            <label class="field"><span>Email hỗ trợ</span><input type="email" value="support@cardnest.vn"></label>
+            <label class="field"><span>Thời gian làm bài tối đa (phút)</span><input type="text" value="180"></label>
+            <label class="field"><span>Số lần làm lại tối đa</span><input type="text" value="2"></label>
+            <div class="full"><button class="btn btn-primary" type="submit">Lưu cấu hình</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Tùy chọn hệ thống</h2>
+          <div class="setting-row"><div><strong>Cho phép đăng ký mới</strong><p>Người dùng tự tạo tài khoản học sinh</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="setting-row"><div><strong>Duyệt đề thi trước khi mở</strong><p>Admin cần duyệt đề của giáo viên</p></div><label class="switch"><input type="checkbox"><span></span></label></div>
+          <div class="setting-row"><div><strong>Chế độ bảo trì</strong><p>Tạm đóng hệ thống với học sinh</p></div><label class="switch"><input type="checkbox"><span></span></label></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="dashboard.js"></script>
+</body>
+</html>

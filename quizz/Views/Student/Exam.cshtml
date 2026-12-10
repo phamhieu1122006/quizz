@@ -1,0 +1,113 @@
+﻿@model quizz.Models.Deck
+@{
+    Layout = null;
+    var attempt = ViewBag.Attempt as quizz.Models.ExamAttempt ?? throw new InvalidOperationException("Attempt missing");
+    var questions = Model.Questions.ToList();
+    var remainingSeconds = Math.Max(0, (int)(attempt.EndsAt - DateTime.UtcNow).TotalSeconds);
+    var letters = new[] { "A", "B", "C", "D" };
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Làm bài thi: @Model.Title – CardNest</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/exam.css" asp-append-version="true" />
+</head>
+<body class="exam-body">
+
+<header class="exam-top">
+    <a asp-action="Decks" class="logo"><span class="logo-mark">C</span>CardNest</a>
+    <div class="exam-title">
+        <strong>@Model.Title</strong>
+        <small>Tổng @questions.Count câu · @Model.DurationMinutes phút</small>
+    </div>
+    <div class="timer" id="timerBox">⏱ <span id="timerText">--:--</span></div>
+</header>
+
+<form asp-action="SubmitExam" method="post" id="examForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="attemptId" value="@attempt.Id" />
+
+    <div class="exam-wrap">
+        <main class="q-card" style="display:flex;flex-direction:column;gap:24px;">
+            @for (int i = 0; i < questions.Count; i++)
+            {
+                var q = questions[i];
+                var opts = q.Options.ToList();
+                <div class="q-block" id="q-@i" style="padding-bottom:20px;border-bottom:1px solid var(--line);">
+                    <div class="q-head">
+                        <span class="q-no">Câu @(i + 1)</span>
+                        <span class="tag info">@q.Difficulty</span>
+                    </div>
+                    <h2 class="q-text">@q.Content</h2>
+                    <div class="options">
+                        @for (int j = 0; j < opts.Count; j++)
+                        {
+                            var opt = opts[j];
+                            <label class="option" style="cursor:pointer;">
+                                <input type="radio" name="answers[@q.Id]" value="@opt.Id" class="q-radio" data-qindex="@i" style="margin-right:8px;" />
+                                <span class="key">@(j < letters.Length ? letters[j] : (j + 1).ToString())</span>
+                                <span>@opt.Text</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+            }
+        </main>
+
+        <aside class="exam-side">
+            <div class="side-card">
+                <div class="side-head">
+                    <strong>Tiến độ làm bài</strong>
+                    <span id="progressText">0 / @questions.Count</span>
+                </div>
+                <div class="progress"><i id="progressBar" style="width:0%"></i></div>
+                <div class="nav-grid" style="margin-top:12px;">
+                    @for (int i = 0; i < questions.Count; i++)
+                    {
+                        <a href="#q-@i" class="nav-btn" id="nav-@i">@(i + 1)</a>
+                    }
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top:16px;" onclick="return confirm('Xác nhận nộp bài thi?');">Nộp bài thi</button>
+            </div>
+        </aside>
+    </div>
+</form>
+
+<script>
+    (() => {
+        let sec = @remainingSeconds;
+        const total = @questions.Count;
+        const timerText = document.getElementById("timerText");
+        const examForm = document.getElementById("examForm");
+
+        function tick() {
+            const m = Math.floor(sec / 60).toString().padStart(2, "0");
+            const s = (sec % 60).toString().padStart(2, "0");
+            timerText.textContent = `${m}:${s}`;
+            if (sec <= 0) {
+                examForm.submit();
+                return;
+            }
+            sec--;
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        const answeredSet = new Set();
+        document.querySelectorAll(".q-radio").forEach(r => {
+            r.addEventListener("change", () => {
+                const idx = r.dataset.qindex;
+                answeredSet.add(idx);
+                document.getElementById("nav-" + idx)?.classList.add("answered");
+                document.getElementById("progressText").textContent = `${answeredSet.size} / ${total}`;
+                document.getElementById("progressBar").style.width = `${(answeredSet.size / total) * 100}%`;
+            });
+        });
+    })();
+</script>
+</body>
+</html>
+

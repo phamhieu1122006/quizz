@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>@ViewData["Title"] – CardNest Quizlet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" type="image/x-icon" href="~/assets/images/favicon.ico" />
+
+    <!-- Vendor CSS (Harmic UI) -->
+    <link rel="stylesheet" href="~/assets/css/vendor/font-awesome.min.css" />
+    <link rel="stylesheet" href="~/assets/css/vendor/Pe-icon-7-stroke.css" />
+
+    <!-- Plugin CSS -->
+    <link rel="stylesheet" href="~/assets/css/plugins/animate.min.css" />
+    <link rel="stylesheet" href="~/assets/css/plugins/jquery-ui.min.css" />
+    <link rel="stylesheet" href="~/assets/css/plugins/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="~/assets/css/plugins/nice-select.css" />
+    <link rel="stylesheet" href="~/assets/css/plugins/magnific-popup.min.css" />
+
+    <!-- Harmic Style CSS -->
+    <link rel="stylesheet" href="~/assets/css/style.css" />
+    <link rel="stylesheet" href="~/assets/toastr/toastr.css" />
+        <style>
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .stat { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #e9ecef; border-radius: 10px; background: #fafafa; }
+        .stat .ico { font-size: 26px; }
+        .stat strong { display: block; font-size: 20px; color: #333; }
+        .stat span { font-size: 13px; color: #6c757d; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 16px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+        .card { border: 1px solid #e9ecef; border-radius: 10px; padding: 18px; margin-bottom: 18px; background: #fff; }
+        .item-card { border: 1px solid #e9ecef; border-radius: 10px; padding: 16px; background: #fafafa; display: flex; flex-direction: column; gap: 8px; }
+        .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .form-grid .full { grid-column: 1 / -1; }
+        .field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+        .field input, .field select, .field textarea { padding: 8px 12px; border: 1px solid #ced4da; border-radius: 6px; }
+        .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .tag.ok { background: #dcfce7; color: #166534; }
+        .tag.warn { background: #fef9c3; color: #854d0e; }
+        .tag.bad { background: #fee2e2; color: #991b1b; }
+        .tag.info { background: #e0f2fe; color: #075985; }
+        .tag.gray { background: #f1f5f9; color: #475569; }
+        .btn-primary { background-color: #bac34e !important; border-color: #bac34e !important; color: #fff !important; }
+        .btn-primary:hover { background-color: #a5ae3d !important; border-color: #a5ae3d !important; }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="main-wrapper">
+        @await Html.PartialAsync("_Header")
+
+        @RenderBody()
+
+        @await Html.PartialAsync("_Footer")
+        <a class="scroll-to-top" href="#"><i class="fa fa-chevron-up"></i></a>
+    </div>
+
+    <script src="~/assets/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/js/vendor/jquery-3.5.1.min.js"></script>
+    <script src="~/assets/js/vendor/jquery-migrate-3.3.0.min.js"></script>
+    <script src="~/assets/js/vendor/modernizr-3.11.2.min.js"></script>
+    <script src="~/assets/js/vendor/jquery.waypoints.js"></script>
+
+    <script src="~/assets/js/plugins/wow.min.js"></script>
+    <script src="~/assets/js/plugins/jquery-ui.min.js"></script>
+    <script src="~/assets/js/plugins/swiper-bundle.min.js"></script>
+    <script src="~/assets/js/plugins/jquery.nice-select.js"></script>
+    <script src="~/assets/js/plugins/parallax.min.js"></script>
+    <script src="~/assets/js/plugins/jquery.magnific-popup.min.js"></script>
+    <script src="~/assets/js/main.js"></script>
+    <script src="~/assets/toastr/toastr.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    @await Html.PartialAsync("_Chatbot")
+</body>
+</html>
+

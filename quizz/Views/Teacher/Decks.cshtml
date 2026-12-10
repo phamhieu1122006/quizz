@@ -1,0 +1,49 @@
+﻿@model IEnumerable<quizz.Models.Deck>
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Bộ đề & Giao bài";
+    var topics = ViewBag.Topics as List<quizz.Models.Topic> ?? new List<quizz.Models.Topic>();
+}
+
+<div class="card">
+    <h2>Tạo bộ đề mới</h2>
+    <form asp-action="CreateDeck" method="post" class="form-grid" style="margin-top:12px;">
+        @Html.AntiForgeryToken()
+        <label class="field"><span>Tên bộ đề</span><input type="text" name="title" required placeholder="Ví dụ: Ôn tập Chương 1" /></label>
+        <label class="field">
+            <span>Chủ đề</span>
+            <select name="topicId">
+                @foreach (var t in topics)
+                {
+                    <option value="@t.Id">@t.Name</option>
+                }
+            </select>
+        </label>
+        <label class="field"><span>Thời gian làm bài (phút)</span><input type="number" name="durationMinutes" value="30" min="5" max="180" /></label>
+        <label class="field"><span>Mô tả</span><input type="text" name="description" placeholder="Mô tả ngắn…" /></label>
+        <div class="full"><button type="submit" class="btn btn-primary">Tạo bộ đề &amp; Soạn câu hỏi</button></div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Bộ đề của tôi (@Model.Count())</h2>
+    <div class="table-wrap" style="margin-top:10px;">
+        <table>
+            <thead><tr><th>Tên bộ đề</th><th>Chủ đề</th><th>Số câu</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td><strong>@d.Title</strong></td>
+                        <td>@(d.Topic?.Name ?? "-")</td>
+                        <td>@d.Questions.Count câu</td>
+                        <td>@d.DurationMinutes phút</td>
+                        <td><span class="tag @(d.Status == quizz.Models.DeckStatus.Approved ? "ok" : "warn")">@d.Status</span></td>
+                        <td><a asp-action="EditDeck" asp-route-id="@d.Id" class="btn btn-primary btn-sm">Soạn câu hỏi</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

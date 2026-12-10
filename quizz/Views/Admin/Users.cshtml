@@ -1,0 +1,98 @@
+﻿@model List<(quizz.Models.ApplicationUser User, string Role, bool IsLocked)>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý tài khoản";
+}
+
+<div class="card">
+    <div class="card-head">
+        <h2>Danh sách tài khoản</h2>
+        <form method="get" class="toolbar">
+            <input type="text" name="search" value="@ViewBag.Search" placeholder="Tìm tên hoặc email…" />
+            <select name="role">
+                <option value="">Mọi vai trò</option>
+                <option value="Student" selected="@(ViewBag.SelectedRole == "Student")">Student</option>
+                <option value="Teacher" selected="@(ViewBag.SelectedRole == "Teacher")">Teacher</option>
+                <option value="Admin" selected="@(ViewBag.SelectedRole == "Admin")">Admin</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Lọc</button>
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Vai trò</th>
+                    <th>Duyệt</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var u = item.User;
+                    <tr>
+                        <td>@u.FullName</td>
+                        <td>@u.Email</td>
+                        <td>
+                            <form asp-action="ChangeRole" method="post" style="display:flex;gap:6px;align-items:center;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@u.Id" />
+                                <select name="newRole" style="padding:4px 8px;border-radius:8px;border:1px solid var(--line);">
+                                    <option value="Student" selected="@(item.Role == "Student")">Student</option>
+                                    <option value="Teacher" selected="@(item.Role == "Teacher")">Teacher</option>
+                                    <option value="Admin" selected="@(item.Role == "Admin")">Admin</option>
+                                </select>
+                                <button type="submit" class="btn btn-soft btn-sm">Lưu</button>
+                            </form>
+                        </td>
+                        <td>
+                            @if (u.IsApproved)
+                            {
+                                <span class="tag ok">Đã duyệt</span>
+                            }
+                            else
+                            {
+                                <span class="tag warn">Chờ duyệt</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.IsLocked)
+                            {
+                                <span class="tag bad">Bị khóa</span>
+                            }
+                            else
+                            {
+                                <span class="tag ok">Hoạt động</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="actions">
+                                @if (!u.IsApproved)
+                                {
+                                    <form asp-action="ApproveUser" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@u.Id" />
+                                        <button type="submit" class="btn btn-primary btn-sm">Duyệt</button>
+                                    </form>
+                                }
+                                <form asp-action="ToggleLockUser" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@u.Id" />
+                                    <button type="submit" class="btn @(item.IsLocked ? "btn-soft" : "btn-danger") btn-sm">
+                                        @(item.IsLocked ? "Mở khóa" : "Khóa")
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

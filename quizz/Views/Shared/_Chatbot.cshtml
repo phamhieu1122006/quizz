@@ -1,0 +1,79 @@
+﻿<style>
+    #harmic-chat-toggle {
+        position: fixed; bottom: 85px; right: 25px; z-index: 9998;
+        width: 56px; height: 56px; border-radius: 50%;
+        background: #bac34e; color: #fff; border: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); font-size: 24px;
+        display: flex; align-items: center; justify-content: center; cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    #harmic-chat-toggle:hover { transform: scale(1.08); background: #a5ae3d; }
+    #harmic-chat-box {
+        position: fixed; bottom: 150px; right: 25px; width: 360px; max-width: calc(100vw - 30px);
+        height: 460px; background: #fff; border-radius: 12px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22); z-index: 9999;
+        display: none; flex-direction: column; overflow: hidden; border: 1px solid #e5e5e5;
+    }
+    .harmic-chat-header { background: #bac34e; color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+    .harmic-chat-messages { flex: 1; padding: 12px; overflow-y: auto; background: #f8f9fa; display: flex; flex-direction: column; gap: 10px; }
+    .chat-msg { max-width: 85%; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.4; }
+    .chat-msg.user { align-self: flex-end; background: #bac34e; color: #fff; }
+    .chat-msg.bot { align-self: flex-start; background: #fff; color: #333; border: 1px solid #e6e6e6; }
+</style>
+
+<button type="button" id="harmic-chat-toggle" title="Chatbot Họt Bot">🤖</button>
+<div id="harmic-chat-box">
+    <div class="harmic-chat-header">
+        <span>🤖 Họt Bot – Trợ lý CardNest</span>
+        <button type="button" id="hotbotCloseBtn" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="harmic-chat-messages" id="hotbotMessages">
+        <div class="chat-msg bot">Xin chào! Mình là <strong>Họt Bot</strong>. Bạn muốn gợi ý bộ thẻ, hỏi cách tính XP/huy hiệu, hay cách tham gia lớp học?</div>
+    </div>
+    <form id="hotbotForm" style="display:flex;gap:8px;padding:10px;border-top:1px solid #eee;background:#fff;">
+        <input type="text" id="hotbotInput" class="form-control form-control-sm" placeholder="Nhập câu hỏi…" autocomplete="off" />
+        <button type="submit" class="btn btn-sm text-white" style="background:#bac34e;">Gửi</button>
+    </form>
+</div>
+
+<script>
+    (() => {
+        const toggle = document.getElementById("harmic-chat-toggle");
+        const box = document.getElementById("harmic-chat-box");
+        const close = document.getElementById("hotbotCloseBtn");
+        const form = document.getElementById("hotbotForm");
+        const input = document.getElementById("hotbotInput");
+        const msgs = document.getElementById("hotbotMessages");
+        if (!toggle || !box || !form) return;
+
+        toggle.addEventListener("click", () => {
+            box.style.display = box.style.display === "flex" ? "none" : "flex";
+            if (box.style.display === "flex") input.focus();
+        });
+        close?.addEventListener("click", () => box.style.display = "none");
+
+        form.addEventListener("submit", async e => {
+            e.preventDefault();
+            const q = input.value.trim();
+            if (!q) return;
+            const uDiv = document.createElement("div");
+            uDiv.className = "chat-msg user";
+            uDiv.textContent = q;
+            msgs.appendChild(uDiv);
+            input.value = "";
+            try {
+                const res = await fetch("/Chatbot/Ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: q })
+                });
+                const data = await res.json();
+                const bDiv = document.createElement("div");
+                bDiv.className = "chat-msg bot";
+                bDiv.textContent = data.reply;
+                msgs.appendChild(bDiv);
+                msgs.scrollTop = msgs.scrollHeight;
+            } catch { }
+        });
+    })();
+</script>

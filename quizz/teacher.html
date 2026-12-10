@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giáo viên – CardNest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body" data-role="teacher">
+<div class="dash">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="logo"><span class="logo-mark">C</span>CardNest</a>
+    <div class="side-label">Giáo viên</div>
+    <a href="#dashboard" class="side-link" data-panel="dashboard">🏠 Dashboard</a>
+    <a href="#exams" class="side-link" data-panel="exams">📝 Quản lý đề thi</a>
+    <a href="#questions" class="side-link" data-panel="questions">❓ Ngân hàng câu hỏi</a>
+    <a href="#classes" class="side-link" data-panel="classes">👥 Lớp học</a>
+    <a href="#results" class="side-link" data-panel="results">📊 Kết quả học sinh</a>
+    <a href="#stats" class="side-link" data-panel="stats">📈 Thống kê</a>
+    <a href="#profile" class="side-link" data-panel="profile">👤 Hồ sơ</a>
+    <a href="#settings" class="side-link" data-panel="settings">⚙️ Cài đặt</a>
+    <a href="login.html" class="side-link logout" data-logout>🚪 Đăng xuất</a>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="dash-main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <span class="role-tag">Giáo viên</span>
+      <div class="avatar" data-initials="Thu Hà">H</div>
+    </header>
+
+    <main class="content">
+
+      <!-- Dashboard -->
+      <section class="panel" id="panel-dashboard" data-title="Dashboard">
+        <div class="card welcome">
+          <h2>Xin chào cô Thu Hà 👩‍🏫</h2>
+          <p>Hôm nay có 1 đề thi đang mở và 12 bài đang chờ chấm.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><div class="ico">📝</div><div><strong>18</strong><span>Đề thi</span></div></div>
+          <div class="stat"><div class="ico">❓</div><div><strong>642</strong><span>Câu hỏi</span></div></div>
+          <div class="stat"><div class="ico">👥</div><div><strong>5</strong><span>Lớp phụ trách</span></div></div>
+          <div class="stat"><div class="ico">🧑‍🎓</div><div><strong>187</strong><span>Học sinh</span></div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><h2>Đề thi gần đây</h2><button class="btn btn-primary btn-sm" data-href="exam-form.html">+ Tạo đề thi</button></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Đề thi</th><th>Lớp</th><th>Đã nộp</th><th>Trạng thái</th></tr></thead>
+                <tbody>
+                  <tr><td>Giữa kỳ Giải tích 1</td><td>CNTT-K18A</td><td>34/40</td><td><span class="tag ok">Đang mở</span></td></tr>
+                  <tr><td>Kiểm tra Unit 5</td><td>CNTT-K18B</td><td>38/38</td><td><span class="tag gray">Đã đóng</span></td></tr>
+                  <tr><td>Chương 3 – Đồ thị</td><td>CNTT-K19A</td><td>0/42</td><td><span class="tag warn">Nháp</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Điểm TB theo lớp</h2>
+            <p class="sub">Thang điểm 10</p>
+            <div class="bars" data-values="7.8,8.2,6.9,7.5,8.6" data-labels="K18A,K18B,K19A,K19B,K20A" data-max="10"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quản lý đề thi -->
+      <section class="panel" id="panel-exams" data-title="Quản lý đề thi" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Danh sách đề thi</h2>
+            <div class="toolbar">
+              <input type="text" placeholder="Tìm đề thi…" data-filter="examTable">
+              <button class="btn btn-primary btn-sm" data-href="exam-form.html">+ Tạo đề thi</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="examTable">
+              <thead><tr><th>Tên đề</th><th>Môn</th><th>Số câu</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody>
+                <tr><td>Giữa kỳ Giải tích 1</td><td>Toán</td><td>40</td><td>60 phút</td><td><span class="tag ok">Đang mở</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-href="exam-form.html">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa đề thi này?" data-done="Đã xóa đề thi">Xóa</button></div></td></tr>
+                <tr><td>Kiểm tra Unit 5</td><td>Tiếng Anh</td><td>25</td><td>20 phút</td><td><span class="tag gray">Đã đóng</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-href="exam-form.html">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa đề thi này?" data-done="Đã xóa đề thi">Xóa</button></div></td></tr>
+                <tr><td>Chương 3 – Đồ thị</td><td>Tin học</td><td>30</td><td>45 phút</td><td><span class="tag warn">Nháp</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-href="exam-form.html">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa đề thi này?" data-done="Đã xóa đề thi">Xóa</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ngân hàng câu hỏi -->
+      <section class="panel" id="panel-questions" data-title="Ngân hàng câu hỏi" hidden>
+        <div class="card">
+          <h2>Thêm câu hỏi</h2>
+          <p class="sub">Câu hỏi trắc nghiệm 4 đáp án</p>
+          <form class="form-grid" data-toast-submit="Đã thêm câu hỏi vào ngân hàng">
+            <label class="field full"><span>Nội dung câu hỏi</span><textarea placeholder="Nhập câu hỏi…"></textarea></label>
+            <label class="field"><span>Đáp án A</span><input type="text"></label>
+            <label class="field"><span>Đáp án B</span><input type="text"></label>
+            <label class="field"><span>Đáp án C</span><input type="text"></label>
+            <label class="field"><span>Đáp án D</span><input type="text"></label>
+            <label class="field"><span>Đáp án đúng</span><select><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+            <label class="field"><span>Độ khó</span><select><option>Dễ</option><option>Trung bình</option><option>Khó</option></select></label>
+            <div class="full"><button class="btn btn-primary" type="submit">Thêm câu hỏi</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Ngân hàng câu hỏi</h2>
+            <div class="toolbar">
+              <input type="text" placeholder="Tìm câu hỏi…" data-filter="qTable">
+              <select data-filter="qTable"><option value="">Mọi độ khó</option><option>Dễ</option><option>Trung bình</option><option>Khó</option></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="qTable">
+              <thead><tr><th>Câu hỏi</th><th>Môn</th><th>Độ khó</th><th>Thao tác</th></tr></thead>
+              <tbody>
+                <tr><td>Đạo hàm của sin(x) là gì?</td><td>Toán</td><td><span class="tag ok">Dễ</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa câu hỏi">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa câu hỏi?" data-done="Đã xóa">Xóa</button></div></td></tr>
+                <tr><td>Độ phức tạp của tìm kiếm nhị phân?</td><td>Tin học</td><td><span class="tag warn">Trung bình</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa câu hỏi">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa câu hỏi?" data-done="Đã xóa">Xóa</button></div></td></tr>
+                <tr><td>Chọn thì đúng của "have been studying"</td><td>Tiếng Anh</td><td><span class="tag bad">Khó</span></td><td><div class="actions"><button class="btn btn-soft btn-sm" data-toast="Sửa câu hỏi">Sửa</button><button class="btn btn-danger btn-sm" data-confirm="Xóa câu hỏi?" data-done="Đã xóa">Xóa</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lớp học -->
+      <section class="panel" id="panel-classes" data-title="Lớp học" hidden>
+        <div class="card-head" style="margin:0"><h2>Lớp phụ trách</h2><button class="btn btn-primary btn-sm" data-toast="Mở form tạo lớp">+ Tạo lớp</button></div>
+        <div class="cards-grid">
+          <div class="item-card"><h3>CNTT-K18A</h3><p>Giải tích 1</p><div class="meta"><span>🧑‍🎓 40 học sinh</span><span>📝 4 đề thi</span></div><button class="btn btn-soft btn-sm" data-toast="Xem danh sách lớp">Xem lớp</button></div>
+          <div class="item-card"><h3>CNTT-K18B</h3><p>Tiếng Anh</p><div class="meta"><span>🧑‍🎓 38 học sinh</span><span>📝 3 đề thi</span></div><button class="btn btn-soft btn-sm" data-toast="Xem danh sách lớp">Xem lớp</button></div>
+          <div class="item-card"><h3>CNTT-K19A</h3><p>Cấu trúc dữ liệu</p><div class="meta"><span>🧑‍🎓 42 học sinh</span><span>📝 2 đề thi</span></div><button class="btn btn-soft btn-sm" data-toast="Xem danh sách lớp">Xem lớp</button></div>
+        </div>
+      </section>
+
+      <!-- Kết quả học sinh -->
+      <section class="panel" id="panel-results" data-title="Kết quả học sinh" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Kết quả học sinh</h2>
+            <div class="toolbar">
+              <input type="text" placeholder="Tìm học sinh…" data-filter="rTable">
+              <button class="btn btn-soft btn-sm" data-toast="Xuất Excel (sẽ làm bằng thư viện ở server)">⬇ Xuất Excel</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="rTable">
+              <thead><tr><th>Học sinh</th><th>Lớp</th><th>Đề thi</th><th>Điểm</th><th>Xếp loại</th></tr></thead>
+              <tbody>
+                <tr><td>Nguyễn Minh Anh</td><td>K18A</td><td>Giữa kỳ Giải tích 1</td><td><strong>9.0</strong></td><td><span class="tag ok">Giỏi</span></td></tr>
+                <tr><td>Trần Quốc Huy</td><td>K18A</td><td>Giữa kỳ Giải tích 1</td><td><strong>7.0</strong></td><td><span class="tag info">Khá</span></td></tr>
+                <tr><td>Lê Khánh Linh</td><td>K18B</td><td>Kiểm tra Unit 5</td><td><strong>5.5</strong></td><td><span class="tag warn">Trung bình</span></td></tr>
+                <tr><td>Phạm Đức Anh</td><td>K18B</td><td>Kiểm tra Unit 5</td><td><strong>3.5</strong></td><td><span class="tag bad">Yếu</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Thống kê -->
+      <section class="panel" id="panel-stats" data-title="Thống kê" hidden>
+        <div class="stats-grid">
+          <div class="stat"><div class="ico">⭐</div><div><strong>7.8</strong><span>Điểm trung bình</span></div></div>
+          <div class="stat"><div class="ico">🏆</div><div><strong>86%</strong><span>Tỉ lệ đạt</span></div></div>
+          <div class="stat"><div class="ico">📤</div><div><strong>92%</strong><span>Tỉ lệ nộp bài</span></div></div>
+          <div class="stat"><div class="ico">⏱</div><div><strong>41 phút</strong><span>Thời gian TB</span></div></div>
+        </div>
+        <div class="two-col">
+          <div class="card"><h2>Phân bố điểm</h2><p class="sub">Số học sinh theo khoảng điểm</p><div class="bars" data-values="4,12,38,64,47,22" data-labels="0-4,4-5,5-6.5,6.5-8,8-9,9-10"></div></div>
+          <div class="card"><h2>Tỉ lệ đúng theo môn</h2><p class="sub">Phần trăm</p><div class="bars" data-values="82,74,68,90" data-labels="Toán,Anh,Tin,Lý" data-max="100"></div></div>
+        </div>
+      </section>
+
+      <!-- Hồ sơ -->
+      <section class="panel" id="panel-profile" data-title="Hồ sơ" hidden>
+        <div class="card">
+          <div class="profile-top">
+            <div class="avatar" data-initials="Thu Hà">H</div>
+            <div><h2>Trần Thu Hà</h2><p class="sub" style="margin:0">Giáo viên · Khoa CNTT</p></div>
+          </div>
+          <form class="form-grid" data-toast-submit="Đã lưu hồ sơ">
+            <label class="field"><span>Họ và tên</span><input type="text" value="Trần Thu Hà"></label>
+            <label class="field"><span>Email</span><input type="email" value="thuha@school.edu.vn"></label>
+            <label class="field"><span>Bộ môn</span><input type="text" value="Toán – Tin"></label>
+            <label class="field"><span>Số điện thoại</span><input type="text" value="0912 345 678"></label>
+            <div class="full"><button class="btn btn-primary" type="submit">Lưu thay đổi</button></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Cài đặt -->
+      <section class="panel" id="panel-settings" data-title="Cài đặt" hidden>
+        <div class="card">
+          <h2>Tùy chọn</h2>
+          <div class="setting-row"><div><strong>Xáo trộn câu hỏi mặc định</strong><p>Áp dụng cho đề thi mới tạo</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="setting-row"><div><strong>Cho học sinh xem đáp án</strong><p>Hiện đáp án sau khi nộp bài</p></div><label class="switch"><input type="checkbox"><span></span></label></div>
+          <div class="setting-row"><div><strong>Email khi có bài nộp</strong><p>Nhận thông báo mỗi lần học sinh nộp bài</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+        </div>
+        <div class="card">
+          <h2>Đổi mật khẩu</h2>
+          <form class="form-grid" data-toast-submit="Đã đổi mật khẩu">
+            <label class="field full"><span>Mật khẩu hiện tại</span><input type="password"></label>
+            <label class="field"><span>Mật khẩu mới</span><input type="password"></label>
+            <label class="field"><span>Nhập lại mật khẩu mới</span><input type="password"></label>
+            <div class="full"><button class="btn btn-primary" type="submit">Cập nhật</button></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="dashboard.js"></script>
+</body>
+</html>

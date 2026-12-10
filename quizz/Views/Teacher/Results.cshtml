@@ -1,0 +1,28 @@
+﻿@model IEnumerable<quizz.Models.ExamAttempt>
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Kết quả học sinh";
+}
+
+<div class="card">
+    <h2>Bảng điểm học sinh</h2>
+    <div class="table-wrap" style="margin-top:12px;">
+        <table>
+            <thead><tr><th>Học sinh</th><th>Bộ đề</th><th>Lớp</th><th>Số câu đúng</th><th>Điểm</th><th>Ngày nộp</th></tr></thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@(a.Student?.FullName ?? "-")</td>
+                        <td>@(a.Deck?.Title ?? "-")</td>
+                        <td>@(a.Classroom?.Name ?? "Tự do")</td>
+                        <td>@a.CorrectCount / @a.TotalQuestions</td>
+                        <td><strong>@a.Score</strong></td>
+                        <td>@(a.SubmittedAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

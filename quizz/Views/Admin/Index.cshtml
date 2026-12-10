@@ -1,0 +1,83 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+    var recentDecks = ViewBag.RecentDecks as List<quizz.Models.Deck> ?? new List<quizz.Models.Deck>();
+    var recentReports = ViewBag.RecentReports as List<quizz.Models.ErrorReport> ?? new List<quizz.Models.ErrorReport>();
+}
+
+<div class="card welcome">
+    <h2>Tổng quan hệ thống CardNest</h2>
+    <p>Theo dõi người dùng, bộ đề chờ duyệt và báo lỗi từ học sinh trong một màn hình.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat"><div class="ico">👥</div><div><strong>@ViewBag.TotalUsers</strong><span>Người dùng</span></div></div>
+    <div class="stat"><div class="ico">📝</div><div><strong>@ViewBag.TotalDecks</strong><span>Bộ đề</span></div></div>
+    <div class="stat"><div class="ico">❓</div><div><strong>@ViewBag.TotalQuestions</strong><span>Câu hỏi</span></div></div>
+    <div class="stat"><div class="ico">🏫</div><div><strong>@ViewBag.TotalClassrooms</strong><span>Lớp học</span></div></div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat"><div class="ico">⏳</div><div><strong>@ViewBag.PendingUsers</strong><span>Tài khoản chờ duyệt</span></div></div>
+    <div class="stat"><div class="ico">📋</div><div><strong>@ViewBag.PendingDecks</strong><span>Bộ đề chờ duyệt</span></div></div>
+    <div class="stat"><div class="ico">🚩</div><div><strong>@ViewBag.PendingReports</strong><span>Báo lỗi chưa xử lý</span></div></div>
+    <div class="stat"><div class="ico">✅</div><div><strong>100%</strong><span>Hệ thống sẵn sàng</span></div></div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <div class="card-head">
+            <h2>Bộ đề mới nhất</h2>
+            <a asp-action="ApproveDecks" class="btn btn-primary btn-sm">Duyệt bộ đề</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Tên bộ đề</th><th>Người tạo</th><th>Trạng thái</th></tr></thead>
+                <tbody>
+                    @foreach (var d in recentDecks)
+                    {
+                        <tr>
+                            <td>@d.Title</td>
+                            <td>@(d.CreatedBy?.FullName ?? "-")</td>
+                            <td>
+                                @if (d.Status == quizz.Models.DeckStatus.Approved)
+                                {
+                                    <span class="tag ok">Đã duyệt</span>
+                                }
+                                else if (d.Status == quizz.Models.DeckStatus.PendingApproval)
+                                {
+                                    <span class="tag warn">Chờ duyệt</span>
+                                }
+                                else
+                                {
+                                    <span class="tag gray">@d.Status</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <h2>Báo lỗi gần đây</h2>
+            <a asp-action="Reports" class="btn btn-soft btn-sm">Xem tất cả</a>
+        </div>
+        <ul class="timeline">
+            @foreach (var r in recentReports)
+            {
+                <li>
+                    <span class="dot"></span>
+                    <div>
+                        <strong>@r.Title</strong><br />
+                        <small>@(r.Reporter?.FullName ?? "Người dùng") · @r.Status</small>
+                    </div>
+                    <small>@r.CreatedAt.ToLocalTime().ToString("dd/MM")</small>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+

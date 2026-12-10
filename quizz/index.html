@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardNest – Học thông minh bằng thẻ ghi nhớ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">C</span>CardNest</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Mở menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Tính năng</a>
+        <a href="#decks">Bộ thẻ</a>
+        <a href="#how">Cách học</a>
+        <a href="login.html" class="btn btn-ghost">Đăng nhập</a>
+        <a href="login.html?mode=register" class="btn btn-primary">Đăng ký miễn phí</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="badge">✨ Học nhanh hơn, nhớ lâu hơn</span>
+          <h1>Biến mọi bài học thành <span class="grad">thẻ ghi nhớ</span> thú vị</h1>
+          <p>Tạo bộ thẻ trong vài giây, ôn tập theo lịch thông minh và theo dõi tiến độ mỗi ngày. Dành cho sinh viên, học sinh và bất kỳ ai muốn học hiệu quả.</p>
+          <form class="search" id="searchForm">
+            <input type="text" id="searchInput" placeholder="Tìm bộ thẻ: tiếng Anh, giải tích, lịch sử…" aria-label="Tìm bộ thẻ">
+            <button class="btn btn-primary" type="submit">Tìm</button>
+          </form>
+          <div class="stats">
+            <div><strong>50K+</strong><span>Bộ thẻ</span></div>
+            <div><strong>200K+</strong><span>Người học</span></div>
+            <div><strong>4.8★</strong><span>Đánh giá</span></div>
+          </div>
+        </div>
+
+        <div class="hero-demo">
+          <div class="flip" tabindex="0" role="button" aria-label="Lật thẻ">
+            <div class="flip-inner">
+              <div class="flip-face front"><small>Câu hỏi</small><h3>Photosynthesis là gì?</h3><em>Bấm để lật thẻ</em></div>
+              <div class="flip-face back"><small>Đáp án</small><h3>Quang hợp</h3><p>Quá trình cây xanh chuyển ánh sáng thành năng lượng hóa học.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Mọi thứ bạn cần để học tốt</h2>
+        <div class="grid grid-4">
+          <article class="feature"><div class="icon">🗂️</div><h3>Thẻ ghi nhớ</h3><p>Tạo thẻ hai mặt, thêm hình ảnh và ví dụ chỉ với vài cú bấm.</p></article>
+          <article class="feature"><div class="icon">🧠</div><h3>Ôn tập thông minh</h3><p>Thẻ khó xuất hiện nhiều hơn, thẻ dễ lùi lại để bạn học đúng chỗ cần.</p></article>
+          <article class="feature"><div class="icon">📝</div><h3>Kiểm tra thử</h3><p>Tự tạo bài trắc nghiệm, điền từ từ bộ thẻ của bạn.</p></article>
+          <article class="feature"><div class="icon">📈</div><h3>Theo dõi tiến độ</h3><p>Biểu đồ ngày học và chuỗi ngày liên tục giúp bạn giữ động lực.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="decks" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title left">Bộ thẻ nổi bật</h2>
+          <div class="chips" id="chips">
+            <button class="chip active" data-filter="all">Tất cả</button>
+            <button class="chip" data-filter="lang">Ngoại ngữ</button>
+            <button class="chip" data-filter="sci">Khoa học</button>
+            <button class="chip" data-filter="it">Tin học</button>
+          </div>
+        </div>
+        <div class="grid grid-3" id="deckGrid">
+          <article class="deck" data-cat="lang" data-title="từ vựng ielts">
+            <div class="deck-top c1">Aa</div>
+            <h3>Từ vựng IELTS 6.5+</h3><p>320 thẻ · bởi Minh Anh</p>
+            <a href="login.html" class="btn btn-outline">Học ngay</a>
+          </article>
+          <article class="deck" data-cat="sci" data-title="giải tích 1">
+            <div class="deck-top c2">∑</div>
+            <h3>Giải tích 1 – Công thức</h3><p>150 thẻ · bởi Quốc Huy</p>
+            <a href="login.html" class="btn btn-outline">Học ngay</a>
+          </article>
+          <article class="deck" data-cat="it" data-title="cấu trúc dữ liệu">
+            <div class="deck-top c3">{ }</div>
+            <h3>Cấu trúc dữ liệu cơ bản</h3><p>210 thẻ · bởi Thu Hà</p>
+            <a href="login.html" class="btn btn-outline">Học ngay</a>
+          </article>
+          <article class="deck" data-cat="lang" data-title="tiếng nhật n5">
+            <div class="deck-top c4">あ</div>
+            <h3>Tiếng Nhật N5</h3><p>400 thẻ · bởi Khánh Linh</p>
+            <a href="login.html" class="btn btn-outline">Học ngay</a>
+          </article>
+          <article class="deck" data-cat="sci" data-title="sinh học tế bào">
+            <div class="deck-top c5">🧬</div>
+            <h3>Sinh học tế bào</h3><p>180 thẻ · bởi Đức Anh</p>
+            <a href="login.html" class="btn btn-outline">Học ngay</a>
+          </article>
+          <article class="deck" data-cat="it" data-title="javascript căn bản">
+            <div class="deck-top c6">JS</div>
+            <h3>JavaScript căn bản</h3><p>240 thẻ · bởi Bảo Ngọc</p>
+            <a href="login.html" class="btn btn-outline">Học ngay</a>
+          </article>
+        </div>
+        <p class="empty" id="emptyMsg" hidden>Không tìm thấy bộ thẻ phù hợp.</p>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <h2 class="section-title">Bắt đầu chỉ với 3 bước</h2>
+        <div class="grid grid-3 steps">
+          <div class="step"><span>1</span><h3>Tạo bộ thẻ</h3><p>Nhập nội dung hoặc chọn một bộ có sẵn.</p></div>
+          <div class="step"><span>2</span><h3>Ôn tập mỗi ngày</h3><p>Học 10 phút mỗi ngày, hệ thống nhắc đúng lúc.</p></div>
+          <div class="step"><span>3</span><h3>Theo dõi kết quả</h3><p>Xem mình nhớ được bao nhiêu và tiến bộ ra sao.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Sẵn sàng học thông minh hơn?</h2>
+        <p>Tạo tài khoản miễn phí và bắt đầu bộ thẻ đầu tiên của bạn.</p>
+        <a href="login.html?mode=register" class="btn btn-light">Đăng ký ngay</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">C</span>CardNest</a>
+      <p>© <span id="year"></span> CardNest. Dự án học tập, thiết kế gốc.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

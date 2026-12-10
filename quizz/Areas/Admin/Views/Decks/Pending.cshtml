@@ -1,0 +1,36 @@
+﻿@model IEnumerable<quizz.Models.Deck>
+@{
+    ViewData["Title"] = "Duyệt bộ đề";
+}
+
+<div class="card">
+    <div class="card-header"><h3 class="card-title">Bộ đề chờ duyệt (@Model.Count())</h3></div>
+    <div class="card-body table-responsive p-0">
+        <table class="table table-hover">
+            <thead><tr><th>Tên bộ đề</th><th>Chủ đề</th><th>Giáo viên</th><th>Số câu</th><th>Thao tác</th></tr></thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td><strong>@d.Title</strong><br /><small class="text-muted">@d.Description</small></td>
+                        <td>@(d.Topic?.Name ?? "-")</td>
+                        <td>@(d.CreatedBy?.FullName ?? "-")</td>
+                        <td>@d.Questions.Count câu</td>
+                        <td class="d-flex">
+                            <form asp-action="Approve" method="post" class="mr-1">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@d.Id" />
+                                <button type="submit" class="btn btn-success btn-sm">Duyệt</button>
+                            </form>
+                            <form asp-action="Reject" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@d.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Từ chối</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

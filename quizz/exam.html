@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Làm bài thi – CardNest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="exam.css">
+</head>
+<body class="exam-body">
+
+  <header class="exam-top">
+    <div class="container exam-top-inner">
+      <span class="logo"><span class="logo-mark">C</span></span>
+      <div class="exam-title">
+        <h1>Kiểm tra giữa kỳ – Giải tích 1</h1>
+        <small id="qCounter">Câu 1 / 10</small>
+      </div>
+      <div class="timer" id="timer" title="Thời gian còn lại">⏱ <span id="timerText">--:--</span></div>
+      <button class="btn btn-primary" id="submitTop" type="button">Nộp bài</button>
+    </div>
+  </header>
+
+  <main class="container exam-layout">
+    <section class="card q-card" id="qCard" aria-live="polite">
+      <div class="q-meta">
+        <span class="q-no" id="qNo">Câu 1</span>
+        <button class="flag-btn" id="flagBtn" type="button">🚩 Đánh dấu xem lại</button>
+      </div>
+      <h2 class="q-text" id="qText"></h2>
+      <div id="options" role="radiogroup"></div>
+      <div class="q-actions">
+        <button class="btn btn-soft" id="prevBtn" type="button">← Câu trước</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">Câu sau →</button>
+      </div>
+      <p class="hint">Phím tắt: ← → để chuyển câu, phím 1–4 để chọn đáp án, F để đánh dấu.</p>
+    </section>
+
+    <aside class="card side-card">
+      <h2>Danh sách câu hỏi</h2>
+      <p class="sub" id="progressText" style="margin:0;color:var(--muted);font-size:.9rem">Đã làm 0/10</p>
+      <div class="progress"><i id="progressBar" style="width:0%"></i></div>
+      <div class="nav-grid" id="navGrid"></div>
+      <div class="legend">
+        <span><i class="a"></i>Đã làm</span>
+        <span><i></i>Chưa làm</span>
+        <span><i class="c"></i>Đang xem</span>
+        <span>🚩 Đánh dấu</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="submitSide" type="button">Nộp bài</button>
+    </aside>
+  </main>
+
+  <!-- Xác nhận nộp bài -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+      <h2 id="cfTitle">Nộp bài?</h2>
+      <p class="muted" style="margin:0">Sau khi nộp bạn không thể sửa đáp án.</p>
+      <ul>
+        <li><span>Đã trả lời</span><strong id="cfAnswered">0</strong></li>
+        <li><span>Chưa trả lời</span><strong id="cfBlank">0</strong></li>
+        <li><span>Đang đánh dấu</span><strong id="cfFlagged">0</strong></li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-soft" id="cfCancel" type="button">Làm tiếp</button>
+        <button class="btn btn-primary" id="cfOk" type="button">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kết quả -->
+  <div class="modal" id="resultModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="rsTitle">
+      <h2 id="rsTitle" style="text-align:center">Kết quả bài làm</h2>
+      <div class="score-big"><strong id="rsScore">0</strong><span class="muted">/ 10 điểm</span></div>
+      <ul>
+        <li><span>Số câu đúng</span><strong id="rsCorrect">0</strong></li>
+        <li><span>Số câu sai</span><strong id="rsWrong">0</strong></li>
+        <li><span>Bỏ trống</span><strong id="rsBlank">0</strong></li>
+        <li><span>Thời gian làm bài</span><strong id="rsTime">0</strong></li>
+      </ul>
+      <p class="muted" id="rsNote" style="margin:0 0 14px"></p>
+      <div class="modal-actions">
+        <button class="btn btn-soft" id="rsReset" type="button">Làm lại (demo)</button>
+        <a class="btn btn-primary" href="student.html#results">Về trang học sinh</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="exam.js"></script>
+</body>
+</html>

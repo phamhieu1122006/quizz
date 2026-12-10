@@ -1,0 +1,56 @@
+﻿@model IEnumerable<quizz.Models.ExamAttempt>
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Lịch sử & Thành tích";
+    var user = ViewBag.User as quizz.Models.ApplicationUser;
+    var allBadges = ViewBag.AllBadges as List<quizz.Models.Badge> ?? new List<quizz.Models.Badge>();
+    var earnedIds = ViewBag.EarnedBadgeIds as List<int> ?? new List<int>();
+}
+
+<div class="stats-grid">
+    <div class="stat"><div class="ico">⚡</div><div><strong>@(user?.XP ?? 0)</strong><span>XP tích lũy</span></div></div>
+    <div class="stat"><div class="ico">🔥</div><div><strong>@(user?.StreakDays ?? 0) ngày</strong><span>Chuỗi học tập</span></div></div>
+    <div class="stat"><div class="ico">🏅</div><div><strong>@earnedIds.Count / @allBadges.Count</strong><span>Huy hiệu</span></div></div>
+    <div class="stat"><div class="ico">📝</div><div><strong>@Model.Count()</strong><span>Bài đã làm</span></div></div>
+</div>
+
+<div class="card">
+    <div style="display:flex;align-items:center;gap:12px;"><img src="~/images/badge-trophy.svg" alt="Huy hiệu thành tích" style="width:48px;height:48px;" /><h2>Bộ sưu tập huy hiệu</h2></div>
+    <div class="cards-grid" style="margin-top:12px;">
+        @foreach (var b in allBadges)
+        {
+            var earned = earnedIds.Contains(b.Id);
+            <div class="item-card" style="opacity:@(earned ? "1" : "0.55");">
+                <div style="font-size:28px;">@b.Icon</div>
+                <h3>@b.Name</h3>
+                <p>@b.Description</p>
+                <span class="tag @(earned ? "ok" : "gray")">@(earned ? "Đã đạt" : $"Cần {b.RequiredXp} XP")</span>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <h2>Lịch sử làm bài</h2>
+    <div class="table-wrap" style="margin-top:12px;">
+        <table>
+            <thead><tr><th>Bài thi</th><th>Chủ đề</th><th>Đúng</th><th>Điểm</th><th>XP</th><th>Ngày nộp</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@(a.Deck?.Title ?? "-")</td>
+                        <td>@(a.Deck?.Topic?.Name ?? "-")</td>
+                        <td>@a.CorrectCount / @a.TotalQuestions</td>
+                        <td><strong>@a.Score</strong></td>
+                        <td>+@a.EarnedXp XP</td>
+                        <td>@(a.SubmittedAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                        <td><a asp-action="ExamResult" asp-route-id="@a.Id" class="btn btn-soft btn-sm">Chi tiết</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

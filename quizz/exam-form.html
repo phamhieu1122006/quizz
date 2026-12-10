@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo đề thi – CardNest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="exam.css">
+</head>
+<body class="exam-body">
+
+  <header class="exam-top">
+    <div class="container exam-top-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">C</span></a>
+      <div class="exam-title">
+        <h1>Tạo đề thi mới</h1>
+        <small>Giáo viên · Quản lý đề thi</small>
+      </div>
+      <a href="teacher.html#exams" class="btn btn-ghost">← Quay lại</a>
+    </div>
+  </header>
+
+  <main class="container form-page">
+    <div class="form-main">
+
+      <!-- Thông tin chung -->
+      <section class="card">
+        <h2>Thông tin chung</h2>
+        <p class="sub">Điền các thông tin cơ bản của đề thi</p>
+        <form id="examForm" class="form-grid" novalidate>
+          <label class="field full"><span>Tên đề thi *</span>
+            <input type="text" id="fName" placeholder="Ví dụ: Kiểm tra giữa kỳ – Giải tích 1">
+            <small class="error"></small></label>
+
+          <label class="field"><span>Môn học</span>
+            <select id="fSubject"><option>Toán</option><option>Tiếng Anh</option><option>Tin học</option><option>Vật lý</option></select></label>
+
+          <label class="field"><span>Lớp được giao *</span>
+            <select id="fClass"><option value="">-- Chọn lớp --</option><option>CNTT-K18A</option><option>CNTT-K18B</option><option>CNTT-K19A</option></select>
+            <small class="error"></small></label>
+
+          <label class="field"><span>Thời gian làm bài (phút) *</span>
+            <input type="number" id="fMinutes" min="1" max="300" value="45">
+            <small class="error"></small></label>
+
+          <label class="field"><span>Số lần được làm</span>
+            <input type="number" id="fAttempts" min="1" max="10" value="1"></label>
+
+          <label class="field"><span>Giờ mở đề *</span>
+            <input type="datetime-local" id="fOpen">
+            <small class="error"></small></label>
+
+          <label class="field"><span>Giờ đóng đề *</span>
+            <input type="datetime-local" id="fClose">
+            <small class="error"></small></label>
+
+          <label class="field full"><span>Mô tả / hướng dẫn</span>
+            <textarea id="fDesc" placeholder="Hướng dẫn ngắn cho học sinh…"></textarea></label>
+        </form>
+      </section>
+
+      <!-- Tùy chọn -->
+      <section class="card">
+        <h2>Tùy chọn</h2>
+        <div class="setting-row"><div><strong>Xáo trộn thứ tự câu hỏi</strong><p>Mỗi học sinh nhận thứ tự câu khác nhau</p></div><label class="switch"><input type="checkbox" id="oShuffle" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Cho xem đáp án sau khi nộp</strong><p>Học sinh được xem lại bài làm và đáp án đúng</p></div><label class="switch"><input type="checkbox" id="oShowAns"><span></span></label></div>
+        <div class="setting-row"><div><strong>Tự động nộp khi hết giờ</strong><p>Nên bật để tránh học sinh làm quá giờ</p></div><label class="switch"><input type="checkbox" id="oAuto" checked><span></span></label></div>
+      </section>
+
+      <!-- Chọn câu hỏi -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Chọn câu hỏi từ ngân hàng</h2>
+          <div class="toolbar">
+            <input type="text" id="qSearch" placeholder="Tìm câu hỏi…">
+            <select id="qDiff"><option value="">Mọi độ khó</option><option>Dễ</option><option>Trung bình</option><option>Khó</option></select>
+          </div>
+        </div>
+
+        <div class="random-box">
+          <label>Số câu Dễ <input type="number" id="rEasy" min="0" value="2"></label>
+          <label>Số câu Trung bình <input type="number" id="rMid" min="0" value="2"></label>
+          <label>Số câu Khó <input type="number" id="rHard" min="0" value="1"></label>
+          <button class="btn btn-soft btn-sm" id="rBtn" type="button">🎲 Chọn ngẫu nhiên</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="bank-table" id="bankTable">
+            <thead><tr><th><input type="checkbox" id="checkAll" aria-label="Chọn tất cả"></th><th>Câu hỏi</th><th>Môn</th><th>Độ khó</th></tr></thead>
+            <tbody>
+              <tr data-diff="Dễ"><td><input type="checkbox" class="pick"></td><td>Đạo hàm của sin(x) là gì?</td><td>Toán</td><td><span class="tag ok">Dễ</span></td></tr>
+              <tr data-diff="Dễ"><td><input type="checkbox" class="pick"></td><td>Nguyên hàm của 2x là?</td><td>Toán</td><td><span class="tag ok">Dễ</span></td></tr>
+              <tr data-diff="Dễ"><td><input type="checkbox" class="pick"></td><td>Đạo hàm của eˣ là?</td><td>Toán</td><td><span class="tag ok">Dễ</span></td></tr>
+              <tr data-diff="Dễ"><td><input type="checkbox" class="pick"></td><td>Đạo hàm của ln(x) là?</td><td>Toán</td><td><span class="tag ok">Dễ</span></td></tr>
+              <tr data-diff="Trung bình"><td><input type="checkbox" class="pick"></td><td>Giới hạn của sin(x)/x khi x → 0?</td><td>Toán</td><td><span class="tag warn">Trung bình</span></td></tr>
+              <tr data-diff="Trung bình"><td><input type="checkbox" class="pick"></td><td>Nguyên hàm của cos(x) là?</td><td>Toán</td><td><span class="tag warn">Trung bình</span></td></tr>
+              <tr data-diff="Trung bình"><td><input type="checkbox" class="pick"></td><td>Tổng chuỗi hình học Σ (1/2)ⁿ?</td><td>Toán</td><td><span class="tag warn">Trung bình</span></td></tr>
+              <tr data-diff="Trung bình"><td><input type="checkbox" class="pick"></td><td>Tích phân của x từ 0 đến 1?</td><td>Toán</td><td><span class="tag warn">Trung bình</span></td></tr>
+              <tr data-diff="Khó"><td><input type="checkbox" class="pick"></td><td>Khai triển Taylor của eˣ tại x = 0</td><td>Toán</td><td><span class="tag bad">Khó</span></td></tr>
+              <tr data-diff="Khó"><td><input type="checkbox" class="pick"></td><td>Tính tích phân ∫ x·eˣ dx</td><td>Toán</td><td><span class="tag bad">Khó</span></td></tr>
+              <tr data-diff="Khó"><td><input type="checkbox" class="pick"></td><td>Xét hội tụ của chuỗi Σ 1/n²</td><td>Toán</td><td><span class="tag bad">Khó</span></td></tr>
+              <tr data-diff="Khó"><td><input type="checkbox" class="pick"></td><td>Tìm cực trị của f(x) = x³ − 3x</td><td>Toán</td><td><span class="tag bad">Khó</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tóm tắt -->
+    <aside class="card summary-card">
+      <h2>Tóm tắt đề thi</h2>
+      <div class="sum-row"><span>Số câu đã chọn</span><strong id="sCount">0</strong></div>
+      <div class="sum-row"><span>Dễ / TB / Khó</span><strong id="sSplit">0 / 0 / 0</strong></div>
+      <div class="sum-row"><span>Điểm mỗi câu</span><strong id="sPoint">–</strong></div>
+      <div class="sum-row"><span>Thang điểm</span><strong>10</strong></div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="btn btn-soft btn-block" id="draftBtn" type="button">Lưu nháp</button>
+      <button class="btn btn-primary btn-block" id="publishBtn" type="button">Xuất bản đề thi</button>
+    </aside>
+  </main>
+
+  <script src="exam-form.js"></script>
+</body>
+</html>

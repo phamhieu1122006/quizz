@@ -1,0 +1,73 @@
+﻿@model quizz.Models.Classroom
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Lớp " + Model.Name;
+    var availableDecks = ViewBag.AvailableDecks as List<quizz.Models.Deck> ?? new List<quizz.Models.Deck>();
+}
+
+<div class="card">
+    <div class="card-head">
+        <div>
+            <h2>@Model.Name</h2>
+            <p class="sub">Mã tham gia lớp: <strong style="color:var(--brand);font-size:16px;">@Model.JoinCode</strong></p>
+        </div>
+        <a asp-action="Classes" class="btn btn-soft btn-sm">← Quay lại</a>
+    </div>
+
+    <form asp-action="AssignDeckToClass" method="post" class="form-grid" style="margin-top:12px;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="classroomId" value="@Model.Id" />
+        <label class="field">
+            <span>Chọn bộ đề giao cho lớp</span>
+            <select name="deckId">
+                @foreach (var d in availableDecks)
+                {
+                    <option value="@d.Id">@d.Title</option>
+                }
+            </select>
+        </label>
+        <label class="field"><span>Hạn nộp (tùy chọn)</span><input type="date" name="dueDate" /></label>
+        <div class="full"><button type="submit" class="btn btn-primary">Giao bài cho lớp</button></div>
+    </form>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <h2>Bài đã giao (@Model.Assignments.Count)</h2>
+        <div class="table-wrap" style="margin-top:10px;">
+            <table>
+                <thead><tr><th>Bộ đề</th><th>Số câu</th><th>Hạn nộp</th></tr></thead>
+                <tbody>
+                    @foreach (var a in Model.Assignments)
+                    {
+                        <tr>
+                            <td>@(a.Deck?.Title ?? "-")</td>
+                            <td>@(a.Deck?.Questions.Count ?? 0)</td>
+                            <td>@(a.DueDate?.ToString("dd/MM/yyyy") ?? "Không giới hạn")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Học sinh trong lớp (@Model.Members.Count)</h2>
+        <div class="table-wrap" style="margin-top:10px;">
+            <table>
+                <thead><tr><th>Họ tên</th><th>Email</th><th>Ngày tham gia</th></tr></thead>
+                <tbody>
+                    @foreach (var m in Model.Members)
+                    {
+                        <tr>
+                            <td>@(m.Student?.FullName ?? "-")</td>
+                            <td>@(m.Student?.Email ?? "-")</td>
+                            <td>@m.JoinedAt.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

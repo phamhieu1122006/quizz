@@ -1,0 +1,48 @@
+﻿@model IEnumerable<quizz.Models.Deck>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Duyệt bộ đề";
+}
+
+<div class="card">
+    <h2>Bộ đề đang chờ duyệt (@Model.Count())</h2>
+    @if (!Model.Any())
+    {
+        <p style="color:var(--muted);margin-top:10px;">Hiện không có bộ đề nào chờ duyệt.</p>
+    }
+    else
+    {
+        <div class="table-wrap" style="margin-top:12px;">
+            <table>
+                <thead><tr><th>Tên bộ đề</th><th>Chủ đề</th><th>Giáo viên</th><th>Số câu</th><th>Thời gian</th><th>Thao tác</th></tr></thead>
+                <tbody>
+                    @foreach (var d in Model)
+                    {
+                        <tr>
+                            <td><strong>@d.Title</strong><br /><small style="color:var(--muted);">@d.Description</small></td>
+                            <td>@(d.Topic?.Name ?? "-")</td>
+                            <td>@(d.CreatedBy?.FullName ?? "-")</td>
+                            <td>@d.Questions.Count câu</td>
+                            <td>@d.DurationMinutes phút</td>
+                            <td>
+                                <div class="actions">
+                                    <form asp-action="ApproveDeck" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@d.Id" />
+                                        <button type="submit" class="btn btn-primary btn-sm">Duyệt</button>
+                                    </form>
+                                    <form asp-action="RejectDeck" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@d.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm">Từ chối</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+

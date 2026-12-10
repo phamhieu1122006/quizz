@@ -1,0 +1,54 @@
+﻿@model IEnumerable<quizz.Models.ErrorReport>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý báo lỗi";
+}
+
+<div class="card">
+    <h2>Danh sách báo lỗi từ người dùng</h2>
+    <div class="table-wrap" style="margin-top:12px;">
+        <table>
+            <thead><tr><th>Tiêu đề &amp; Nội dung</th><th>Người báo</th><th>Bộ đề / Câu hỏi</th><th>Trạng thái</th><th>Xử lý</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@r.Title</strong><br />
+                            <small style="color:var(--muted);">@r.Description</small>
+                            @if (!string.IsNullOrEmpty(r.AdminNote))
+                            {
+                                <div style="font-size:12px;color:var(--brand);margin-top:4px;">Ghi chú Admin: @r.AdminNote</div>
+                            }
+                        </td>
+                        <td>@(r.Reporter?.FullName ?? "-")</td>
+                        <td>
+                            @(r.Deck?.Title ?? "-")<br />
+                            <small style="color:var(--muted);">@(r.Question?.Content ?? "")</small>
+                        </td>
+                        <td>
+                            <span class="tag @(r.Status == quizz.Models.ReportStatus.Resolved ? "ok" : r.Status == quizz.Models.ReportStatus.Pending ? "warn" : "gray")">@r.Status</span>
+                        </td>
+                        <td>
+                            @if (r.Status == quizz.Models.ReportStatus.Pending)
+                            {
+                                <form asp-action="ResolveReport" method="post" style="display:flex;gap:6px;flex-wrap:wrap;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <input type="text" name="adminNote" placeholder="Ghi chú…" style="padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-size:12px;" />
+                                    <button type="submit" class="btn btn-primary btn-sm">Đã sửa</button>
+                                    <button type="submit" name="ignore" value="true" class="btn btn-soft btn-sm">Bỏ qua</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <small style="color:var(--muted);">Đã đóng</small>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

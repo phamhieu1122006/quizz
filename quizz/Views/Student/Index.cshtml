@@ -1,0 +1,68 @@
+﻿@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Trang chủ Học sinh";
+    var user = ViewBag.User as quizz.Models.ApplicationUser;
+    var assignments = ViewBag.Assignments as List<quizz.Models.ClassAssignment> ?? new List<quizz.Models.ClassAssignment>();
+    var recentAttempts = ViewBag.RecentAttempts as List<quizz.Models.ExamAttempt> ?? new List<quizz.Models.ExamAttempt>();
+    var userBadges = ViewBag.UserBadges as List<quizz.Models.UserBadge> ?? new List<quizz.Models.UserBadge>();
+}
+
+<div class="card welcome">
+    <h2>Chào @(user?.FullName ?? "bạn") 👋</h2>
+    <p>Bạn đang có <strong>@(user?.XP ?? 0) XP</strong> và chuỗi học <strong>@(user?.StreakDays ?? 0) ngày</strong> liên tục!</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat"><div class="ico">⚡</div><div><strong>@(user?.XP ?? 0)</strong><span>Tổng XP</span></div></div>
+    <div class="stat"><div class="ico">🔥</div><div><strong>@(user?.StreakDays ?? 0) ngày</strong><span>Chuỗi học</span></div></div>
+    <div class="stat"><div class="ico">✅</div><div><strong>@ViewBag.CompletedCount</strong><span>Bài đã hoàn thành</span></div></div>
+    <div class="stat"><div class="ico">⭐</div><div><strong>@ViewBag.AverageScore</strong><span>Điểm trung bình</span></div></div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <div class="card-head">
+            <h2>Bài được giao từ lớp học</h2>
+            <a asp-action="Classes" class="btn btn-soft btn-sm">Lớp học</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Bài thi</th><th>Lớp</th><th>Hạn</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var a in assignments)
+                    {
+                        <tr>
+                            <td>@(a.Deck?.Title ?? "-")</td>
+                            <td>@(a.Classroom?.Name ?? "-")</td>
+                            <td>@(a.DueDate?.ToString("dd/MM/yyyy") ?? "Không")</td>
+                            <td>
+                                <a asp-action="Exam" asp-route-id="@a.DeckId" asp-route-classroomId="@a.ClassroomId" class="btn btn-primary btn-sm">Làm bài</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <h2>Huy hiệu đạt được (@userBadges.Count)</h2>
+            <a asp-action="History" class="btn btn-soft btn-sm">Thành tích</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+            @foreach (var ub in userBadges)
+            {
+                <div style="padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;">
+                    <span style="font-size:20px;">@(ub.Badge?.Icon ?? "🏅")</span>
+                    <strong style="margin-left:6px;">@(ub.Badge?.Name ?? "Huy hiệu")</strong>
+                </div>
+            }
+            @if (!userBadges.Any())
+            {
+                <p style="color:var(--muted);">Hãy hoàn thành bài kiểm tra để nhận huy hiệu đầu tiên!</p>
+            }
+        </div>
+    </div>
+</div>
+

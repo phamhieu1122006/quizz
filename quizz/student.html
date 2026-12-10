@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học sinh – CardNest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body" data-role="student">
+<div class="dash">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="logo"><span class="logo-mark">C</span>CardNest</a>
+    <div class="side-label">Học sinh</div>
+    <a href="#home" class="side-link" data-panel="home">🏠 Trang chủ</a>
+    <a href="#exams" class="side-link" data-panel="exams">📝 Bài thi</a>
+    <a href="#mine" class="side-link" data-panel="mine">📚 Bài thi của tôi</a>
+    <a href="#results" class="side-link" data-panel="results">📊 Kết quả</a>
+    <a href="#history" class="side-link" data-panel="history">📜 Lịch sử làm bài</a>
+    <a href="#profile" class="side-link" data-panel="profile">👤 Hồ sơ</a>
+    <a href="#settings" class="side-link" data-panel="settings">⚙️ Cài đặt</a>
+    <a href="login.html" class="side-link logout" data-logout>🚪 Đăng xuất</a>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="dash-main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+      <h1 id="pageTitle">Trang chủ</h1>
+      <span class="role-tag">Học sinh</span>
+      <div class="avatar" data-initials="Minh Anh">M</div>
+    </header>
+
+    <main class="content">
+
+      <!-- Trang chủ -->
+      <section class="panel" id="panel-home" data-title="Trang chủ">
+        <div class="card welcome">
+          <h2>Chào Minh Anh 👋</h2>
+          <p>Bạn có 2 bài thi sắp tới trong tuần này. Cố lên nhé!</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><div class="ico">⏳</div><div><strong>2</strong><span>Bài thi sắp tới</span></div></div>
+          <div class="stat"><div class="ico">✅</div><div><strong>14</strong><span>Đã hoàn thành</span></div></div>
+          <div class="stat"><div class="ico">⭐</div><div><strong>8.2</strong><span>Điểm trung bình</span></div></div>
+          <div class="stat"><div class="ico">🔥</div><div><strong>6 ngày</strong><span>Chuỗi học liên tục</span></div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><h2>Bài thi sắp tới</h2><a href="#exams" class="link" data-goto="exams">Xem tất cả</a></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Bài thi</th><th>Môn</th><th>Hạn</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td>Kiểm tra giữa kỳ</td><td>Giải tích 1</td><td>10/10/2026</td><td><button class="btn btn-primary btn-sm" data-href="exam.html">Làm bài</button></td></tr>
+                  <tr><td>Từ vựng Unit 5</td><td>Tiếng Anh</td><td>12/10/2026</td><td><button class="btn btn-primary btn-sm" data-href="exam.html">Làm bài</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Điểm 6 bài gần nhất</h2>
+            <p class="sub">Thang điểm 10</p>
+            <div class="bars" data-values="7,8,6.5,9,8.5,9.5" data-labels="B1,B2,B3,B4,B5,B6" data-max="10"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bài thi -->
+      <section class="panel" id="panel-exams" data-title="Bài thi" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Danh sách bài thi</h2>
+            <div class="toolbar">
+              <input type="text" placeholder="Tìm bài thi…" data-filter="examTable">
+              <select data-filter="examTable">
+                <option value="">Tất cả trạng thái</option>
+                <option>Đang mở</option>
+                <option>Sắp mở</option>
+                <option>Đã đóng</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="examTable">
+              <thead><tr><th>Tên bài thi</th><th>Môn</th><th>Thời gian</th><th>Số câu</th><th>Trạng thái</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Kiểm tra giữa kỳ</td><td>Giải tích 1</td><td>60 phút</td><td>40</td><td><span class="tag ok">Đang mở</span></td><td><button class="btn btn-primary btn-sm" data-href="exam.html">Làm bài</button></td></tr>
+                <tr><td>Từ vựng Unit 5</td><td>Tiếng Anh</td><td>20 phút</td><td>25</td><td><span class="tag ok">Đang mở</span></td><td><button class="btn btn-primary btn-sm" data-href="exam.html">Làm bài</button></td></tr>
+                <tr><td>Cấu trúc dữ liệu – Chương 3</td><td>Tin học</td><td>45 phút</td><td>30</td><td><span class="tag warn">Sắp mở</span></td><td><button class="btn btn-soft btn-sm" disabled>Chưa mở</button></td></tr>
+                <tr><td>Kiểm tra 15 phút</td><td>Vật lý</td><td>15 phút</td><td>15</td><td><span class="tag gray">Đã đóng</span></td><td><button class="btn btn-soft btn-sm" disabled>Đã đóng</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bài thi của tôi -->
+      <section class="panel" id="panel-mine" data-title="Bài thi của tôi" hidden>
+        <div class="cards-grid">
+          <div class="item-card"><h3>Giải tích 1 – Giữa kỳ</h3><p>Lớp CNTT-K18A</p><div class="meta"><span>⏱ 60 phút</span><span>❓ 40 câu</span></div><div class="progress"><i style="width:0%"></i></div><small>Chưa làm</small><button class="btn btn-primary btn-sm" data-href="exam.html">Bắt đầu</button></div>
+          <div class="item-card"><h3>Tiếng Anh – Unit 4</h3><p>Lớp CNTT-K18A</p><div class="meta"><span>⏱ 20 phút</span><span>❓ 25 câu</span></div><div class="progress"><i style="width:60%"></i></div><small>Đang làm dở 60%</small><button class="btn btn-primary btn-sm" data-href="exam.html">Tiếp tục</button></div>
+          <div class="item-card"><h3>Tin học đại cương</h3><p>Lớp CNTT-K18A</p><div class="meta"><span>⏱ 45 phút</span><span>❓ 30 câu</span></div><div class="progress"><i style="width:100%"></i></div><small>Đã hoàn thành – 9.0 điểm</small><button class="btn btn-soft btn-sm" data-goto="results">Xem kết quả</button></div>
+        </div>
+      </section>
+
+      <!-- Kết quả -->
+      <section class="panel" id="panel-results" data-title="Kết quả" hidden>
+        <div class="card">
+          <h2>Điểm theo từng bài</h2>
+          <p class="sub">So sánh các bài thi gần đây</p>
+          <div class="bars" data-values="7,8,6.5,9,8.5,9.5" data-labels="Toán,Anh,Lý,Tin,Hóa,Sử" data-max="10"></div>
+        </div>
+        <div class="card">
+          <h2>Chi tiết kết quả</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bài thi</th><th>Ngày thi</th><th>Đúng</th><th>Điểm</th><th>Xếp loại</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Tin học đại cương</td><td>02/10/2026</td><td>27/30</td><td><strong>9.0</strong></td><td><span class="tag ok">Giỏi</span></td><td><button class="btn btn-soft btn-sm" data-toast="Xem đáp án chi tiết">Xem bài</button></td></tr>
+                <tr><td>Tiếng Anh – Unit 3</td><td>28/09/2026</td><td>21/25</td><td><strong>8.4</strong></td><td><span class="tag ok">Giỏi</span></td><td><button class="btn btn-soft btn-sm" data-toast="Xem đáp án chi tiết">Xem bài</button></td></tr>
+                <tr><td>Vật lý – 15 phút</td><td>20/09/2026</td><td>10/15</td><td><strong>6.7</strong></td><td><span class="tag warn">Khá</span></td><td><button class="btn btn-soft btn-sm" data-toast="Xem đáp án chi tiết">Xem bài</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lịch sử -->
+      <section class="panel" id="panel-history" data-title="Lịch sử làm bài" hidden>
+        <div class="card">
+          <h2>Lịch sử làm bài</h2>
+          <p class="sub">Các lần làm bài gần đây của bạn</p>
+          <ul class="timeline">
+            <li><span class="dot"></span><div><strong>Tin học đại cương</strong><br><small>Hoàn thành sau 38 phút</small></div><span class="tag ok">9.0</span></li>
+            <li><span class="dot"></span><div><strong>Tiếng Anh – Unit 3</strong><br><small>Hoàn thành sau 17 phút</small></div><span class="tag ok">8.4</span></li>
+            <li><span class="dot"></span><div><strong>Tiếng Anh – Unit 4</strong><br><small>Làm dở, chưa nộp</small></div><span class="tag warn">Dở dang</span></li>
+            <li><span class="dot"></span><div><strong>Vật lý – 15 phút</strong><br><small>Hoàn thành sau 14 phút</small></div><span class="tag warn">6.7</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Hồ sơ -->
+      <section class="panel" id="panel-profile" data-title="Hồ sơ" hidden>
+        <div class="card">
+          <div class="profile-top">
+            <div class="avatar" data-initials="Minh Anh">M</div>
+            <div><h2>Nguyễn Minh Anh</h2><p class="sub" style="margin:0">Học sinh · Lớp CNTT-K18A</p></div>
+          </div>
+          <form class="form-grid" data-toast-submit="Đã lưu hồ sơ">
+            <label class="field"><span>Họ và tên</span><input type="text" value="Nguyễn Minh Anh"></label>
+            <label class="field"><span>Email</span><input type="email" value="minhanh@email.com"></label>
+            <label class="field"><span>Số điện thoại</span><input type="text" value="0901 234 567"></label>
+            <label class="field"><span>Ngày sinh</span><input type="text" value="15/03/2005"></label>
+            <label class="field full"><span>Giới thiệu</span><textarea>Sinh viên năm 2, thích học bằng thẻ ghi nhớ.</textarea></label>
+            <div class="full"><button class="btn btn-primary" type="submit">Lưu thay đổi</button></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Cài đặt -->
+      <section class="panel" id="panel-settings" data-title="Cài đặt" hidden>
+        <div class="card">
+          <h2>Thông báo</h2>
+          <div class="setting-row"><div><strong>Nhắc bài thi sắp tới</strong><p>Gửi email trước hạn 24 giờ</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="setting-row"><div><strong>Thông báo kết quả</strong><p>Báo khi giáo viên chấm xong</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="setting-row"><div><strong>Bản tin hàng tuần</strong><p>Tổng kết tiến độ học tập</p></div><label class="switch"><input type="checkbox"><span></span></label></div>
+        </div>
+        <div class="card">
+          <h2>Đổi mật khẩu</h2>
+          <form class="form-grid" data-toast-submit="Đã đổi mật khẩu">
+            <label class="field full"><span>Mật khẩu hiện tại</span><input type="password"></label>
+            <label class="field"><span>Mật khẩu mới</span><input type="password"></label>
+            <label class="field"><span>Nhập lại mật khẩu mới</span><input type="password"></label>
+            <div class="full"><button class="btn btn-primary" type="submit">Cập nhật</button></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="dashboard.js"></script>
+</body>
+</html>

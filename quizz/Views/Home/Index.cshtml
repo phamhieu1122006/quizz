@@ -1,0 +1,213 @@
+﻿@model IEnumerable<quizz.Models.Deck>
+@{
+    ViewData["Title"] = "Trang chủ";
+    var topics = ViewBag.Topics as List<quizz.Models.Topic> ?? new List<quizz.Models.Topic>();
+}
+
+<!-- Begin Slider Area (Chuẩn Harmic UI) -->
+<div class="slider-area">
+    <div class="swiper-container main-slider swiper-arrow with-bg_white">
+        <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide animation-style-01">
+                <div class="slide-inner bg-height" data-bg-image="/assets/images/slider/bg/1-1.jpg" style="background-image: url('/assets/images/slider/bg/1-1.jpg');">
+                    <div class="parallax-img-wrap">
+                        <div class="chilly">
+                            <div class="scene fill">
+                                <div class="expand-width" data-depth="0.2">
+                                    <div style="background:#fff;border-radius:16px;padding:12px 18px;box-shadow:0 10px 25px rgba(0,0,0,.08);display:inline-flex;align-items:center;gap:10px;">
+                                        <span style="font-size:24px;">🗂️</span>
+                                        <div><strong style="color:#6c7a1e;display:block;font-size:14px;">50K+ Thẻ</strong><small class="text-muted">Ghi nhớ nhanh</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="avocado">
+                            <div class="scene fill">
+                                <div class="expand-width" data-depth="0.5">
+                                    <div style="background:#bac34e;color:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 10px 25px rgba(186,195,78,.35);display:inline-flex;align-items:center;gap:8px;">
+                                        <span style="font-size:20px;">⚡</span>
+                                        <strong style="font-size:14px;">+XP &amp; Huy hiệu</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container">
+                        <div class="parallax-with-content">
+                            <div class="slide-content">
+                                <span class="sub-title mb-3">Học thông minh · Nhớ lâu hơn</span>
+                                <h2 class="title mb-9">Thẻ ghi nhớ &amp; <br /> Thi trắc nghiệm CardNest.</h2>
+                                <div class="button-wrap">
+                                    <a class="btn btn-custom-size lg-size btn-primary btn-white-hover rounded-0" href="#decks">Khám phá ngay</a>
+                                </div>
+                            </div>
+                            <div class="parallax-img-wrap">
+                                <div class="tomatoes">
+                                    <div class="scene fill">
+                                        <div class="expand-width" data-depth="0.5">
+                                            <img src="~/images/hero-study.jpg" alt="Học thông minh cùng CardNest" style="max-width:480px;width:100%;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.12);mix-blend-mode:multiply;" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide animation-style-01">
+                <div class="slide-inner bg-height" data-bg-image="/assets/images/slider/bg/2-1.jpg" style="background-image: url('/assets/images/slider/bg/2-1.jpg');">
+                    <div class="parallax-img-wrap">
+                        <div class="chilly">
+                            <div class="scene fill">
+                                <div class="expand-width" data-depth="0.2">
+                                    <div style="background:#fff;border-radius:16px;padding:12px 18px;box-shadow:0 10px 25px rgba(0,0,0,.08);display:inline-flex;align-items:center;gap:10px;">
+                                        <span style="font-size:24px;">🏫</span>
+                                        <div><strong style="color:#6c7a1e;display:block;font-size:14px;">Lớp học</strong><small class="text-muted">Mã lớp K18A26</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="avocado">
+                            <div class="scene fill">
+                                <div class="expand-width" data-depth="0.5">
+                                    <div style="background:#222;color:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 10px 25px rgba(0,0,0,.2);display:inline-flex;align-items:center;gap:8px;">
+                                        <span style="font-size:20px;">🤖</span>
+                                        <strong style="font-size:14px;">Trợ lý Họt Bot</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container">
+                        <div class="parallax-with-content">
+                            <div class="slide-content">
+                                <span class="sub-title mb-3">Giáo viên &amp; Học sinh</span>
+                                <h2 class="title mb-9">Giao bài tập &amp; <br /> Chấm điểm tự động.</h2>
+                                <div class="button-wrap">
+                                    <a class="btn btn-custom-size lg-size btn-primary btn-white-hover rounded-0" asp-controller="Account" asp-action="Register">Đăng ký miễn phí</a>
+                                </div>
+                            </div>
+                            <div class="parallax-img-wrap">
+                                <div class="tomatoes">
+                                    <div class="scene fill">
+                                        <div class="expand-width" data-depth="0.5">
+                                            <img src="~/images/hero-study.jpg" alt="Lớp học trực tuyến CardNest" style="max-width:480px;width:100%;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.12);mix-blend-mode:multiply;" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination with-bg d-md-none"></div>
+        <!-- Add Arrows -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</div>
+<!-- Slider Area End Here -->
+
+<!-- Begin Shipping Area (Chuẩn 3 cột Harmic) -->
+<div id="features" class="shipping-area section-space-top-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="shipping-item">
+                    <div class="shipping-img">
+                        <i class="pe-7s-note2" style="font-size:44px;color:#bac34e;"></i>
+                    </div>
+                    <div class="shipping-content">
+                        <h5 class="title">Thẻ ghi nhớ 2 mặt</h5>
+                        <p class="short-desc mb-0">Lật thẻ ôn tập nhanh và nhớ lâu theo chủ đề</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 pt-6 pt-md-0">
+                <div class="shipping-item">
+                    <div class="shipping-img">
+                        <i class="pe-7s-timer" style="font-size:44px;color:#bac34e;"></i>
+                    </div>
+                    <div class="shipping-content">
+                        <h5 class="title">Thi trắc nghiệm &amp; Lớp học</h5>
+                        <p class="short-desc mb-0">Đếm ngược thời gian, chấm điểm tự động trên máy chủ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 pt-6 pt-lg-0">
+                <div class="shipping-item">
+                    <div class="shipping-img">
+                        <i class="pe-7s-medal" style="font-size:44px;color:#bac34e;"></i>
+                    </div>
+                    <div class="shipping-content">
+                        <h5 class="title">Tích lũy XP &amp; Huy hiệu</h5>
+                        <p class="short-desc mb-0">Theo dõi chuỗi ngày học và mở khóa thành tích</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Shipping Area End Here -->
+
+<!-- Begin Product / Featured Decks Area (Harmic UI) -->
+<div id="decks" class="product-area section-space-top-100 section-space-bottom-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <ul class="nav product-tab-nav pb-10" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a class="active chip" data-filter="all" href="javascript:void(0)">Tất cả</a>
+                    </li>
+                    @foreach (var topic in topics)
+                    {
+                        <li class="nav-item" role="presentation">
+                            <a class="chip" data-filter="@topic.Slug" href="javascript:void(0)">@topic.Icon @topic.Name</a>
+                        </li>
+                    }
+                </ul>
+
+                @await Component.InvokeAsync("FeaturedDecks", new { count = 9 })
+                <p id="emptyMsg" class="text-center text-muted mt-4" style="display:none;">Không tìm thấy bộ thẻ phù hợp.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    (() => {
+        const chips = document.querySelectorAll(".chip");
+        const decks = document.querySelectorAll(".deck-card-item");
+        const searchInput = document.getElementById("searchInput");
+        const emptyMsg = document.getElementById("emptyMsg");
+        let currentFilter = "all";
+
+        function applyFilter() {
+            const q = (searchInput?.value || "").trim().toLowerCase();
+            let shown = 0;
+            decks.forEach(d => {
+                const okCat = currentFilter === "all" || d.dataset.cat === currentFilter;
+                const okText = !q || (d.dataset.title || "").includes(q);
+                const show = okCat && okText;
+                d.style.display = show ? "" : "none";
+                if (show) shown++;
+            });
+            if (emptyMsg) emptyMsg.style.display = shown === 0 ? "block" : "none";
+        }
+
+        chips.forEach(c => c.addEventListener("click", () => {
+            chips.forEach(x => x.classList.remove("active"));
+            c.classList.add("active");
+            currentFilter = c.dataset.filter;
+            applyFilter();
+        }));
+        searchInput?.addEventListener("input", applyFilter);
+    })();
+</script>
+}

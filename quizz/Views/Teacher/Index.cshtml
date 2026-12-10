@@ -1,0 +1,66 @@
+﻿@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Dashboard Giáo viên";
+    var recentDecks = ViewBag.RecentDecks as List<quizz.Models.Deck> ?? new List<quizz.Models.Deck>();
+    var recentAttempts = ViewBag.RecentAttempts as List<quizz.Models.ExamAttempt> ?? new List<quizz.Models.ExamAttempt>();
+}
+
+<div class="card welcome">
+    <h2>Bảng điều khiển Giáo viên 👩‍🏫</h2>
+    <p>Quản lý lớp học, soạn bộ đề, giao bài cho học sinh và theo dõi kết quả.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat"><div class="ico">👥</div><div><strong>@ViewBag.ClassCount</strong><span>Lớp phụ trách</span></div></div>
+    <div class="stat"><div class="ico">🧑‍🎓</div><div><strong>@ViewBag.StudentCount</strong><span>Học sinh</span></div></div>
+    <div class="stat"><div class="ico">📝</div><div><strong>@ViewBag.DeckCount</strong><span>Bộ đề của tôi</span></div></div>
+    <div class="stat"><div class="ico">❓</div><div><strong>@ViewBag.QuestionCount</strong><span>Tổng câu hỏi</span></div></div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <div class="card-head">
+            <h2>Bộ đề gần đây</h2>
+            <a asp-action="Decks" class="btn btn-primary btn-sm">+ Tạo / Quản lý</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Bộ đề</th><th>Số câu</th><th>Trạng thái</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var d in recentDecks)
+                    {
+                        <tr>
+                            <td>@d.Title</td>
+                            <td>@d.Questions.Count</td>
+                            <td><span class="tag @(d.Status == quizz.Models.DeckStatus.Approved ? "ok" : "warn")">@d.Status</span></td>
+                            <td><a asp-action="EditDeck" asp-route-id="@d.Id" class="btn btn-soft btn-sm">Soạn câu hỏi</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <h2>Bài nộp mới nhất</h2>
+            <a asp-action="Results" class="btn btn-soft btn-sm">Xem tất cả</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Học sinh</th><th>Bộ đề</th><th>Điểm</th></tr></thead>
+                <tbody>
+                    @foreach (var a in recentAttempts)
+                    {
+                        <tr>
+                            <td>@(a.Student?.FullName ?? "-")</td>
+                            <td>@(a.Deck?.Title ?? "-")</td>
+                            <td><strong>@a.Score</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

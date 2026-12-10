@@ -1,0 +1,45 @@
+﻿@model IEnumerable<quizz.Models.Topic>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý chủ đề";
+}
+
+<div class="card">
+    <h2>Thêm chủ đề mới</h2>
+    <form asp-action="CreateTopic" method="post" class="form-grid" style="margin-top:12px;">
+        @Html.AntiForgeryToken()
+        <label class="field"><span>Tên chủ đề</span><input type="text" name="name" placeholder="Ví dụ: Lịch sử" required /></label>
+        <label class="field"><span>Slug (không dấu)</span><input type="text" name="slug" placeholder="history" required /></label>
+        <label class="field"><span>Biểu tượng</span><input type="text" name="icon" value="📚" /></label>
+        <label class="field"><span>Mô tả</span><input type="text" name="description" placeholder="Mô tả ngắn…" /></label>
+        <div class="full"><button type="submit" class="btn btn-primary">Thêm chủ đề</button></div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Danh sách chủ đề</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Icon</th><th>Tên chủ đề</th><th>Slug</th><th>Số bộ đề</th><th>Thao tác</th></tr></thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td>@t.Icon</td>
+                        <td><strong>@t.Name</strong><br /><small style="color:var(--muted);">@t.Description</small></td>
+                        <td><code>@t.Slug</code></td>
+                        <td>@t.Decks.Count</td>
+                        <td>
+                            <form asp-action="DeleteTopic" method="post" onsubmit="return confirm('Xóa chủ đề này?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@t.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

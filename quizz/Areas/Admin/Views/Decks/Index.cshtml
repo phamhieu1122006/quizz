@@ -1,0 +1,53 @@
+﻿@model IEnumerable<quizz.Models.Deck>
+@{
+    ViewData["Title"] = "Quản lý bộ đề";
+    var topics = ViewBag.Topics as List<quizz.Models.Topic> ?? new List<quizz.Models.Topic>();
+}
+
+<div class="card card-primary">
+    <div class="card-header"><h3 class="card-title">Tạo bộ đề mới</h3></div>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="card-body row">
+            <div class="col-md-4 form-group"><label>Tên bộ đề</label><input type="text" name="title" class="form-control" required /></div>
+            <div class="col-md-3 form-group">
+                <label>Chủ đề</label>
+                <select name="topicId" class="form-control">
+                    @foreach (var t in topics) { <option value="@t.Id">@t.Name</option> }
+                </select>
+            </div>
+            <div class="col-md-2 form-group"><label>Phút</label><input type="number" name="durationMinutes" value="30" min="5" max="180" class="form-control" /></div>
+            <div class="col-md-3 form-group"><label>Mô tả</label><input type="text" name="description" class="form-control" /></div>
+        </div>
+        <div class="card-footer"><button type="submit" class="btn btn-primary">Tạo bộ đề</button></div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-header"><h3 class="card-title">Tất cả bộ đề</h3></div>
+    <div class="card-body table-responsive p-0">
+        <table class="table table-hover">
+            <thead><tr><th>Bộ đề</th><th>Chủ đề</th><th>Người tạo</th><th>Số câu</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td><strong>@d.Title</strong></td>
+                        <td>@(d.Topic?.Name ?? "-")</td>
+                        <td>@(d.CreatedBy?.FullName ?? "-")</td>
+                        <td>@d.Questions.Count</td>
+                        <td><span class="badge @(d.Status == quizz.Models.DeckStatus.Approved ? "badge-success" : "badge-warning")">@d.Status</span></td>
+                        <td class="d-flex">
+                            <a asp-area="Admin" asp-controller="Questions" asp-action="Index" asp-route-deckId="@d.Id" class="btn btn-info btn-sm mr-1">Câu hỏi</a>
+                            <form asp-action="Delete" method="post" onsubmit="return confirm('Xóa bộ đề này?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@d.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

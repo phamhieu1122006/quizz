@@ -1,0 +1,73 @@
+﻿@model quizz.Models.Deck
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Luyện tập: " + Model.Title;
+    var questions = Model.Questions.ToList();
+}
+
+<div class="card">
+    <div class="card-head">
+        <div>
+            <h2>@Model.Title</h2>
+            <p class="sub">Chế độ thẻ ghi nhớ · Bấm vào thẻ để lật xem đáp án và giải thích</p>
+        </div>
+        <div class="actions">
+            <a asp-action="Exam" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">📝 Thi thử ngay</a>
+            <a asp-action="Decks" class="btn btn-soft btn-sm">← Quay lại</a>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
+    <div style="margin-bottom:12px;color:var(--muted);" id="cardCounter">Thẻ 1 / @questions.Count</div>
+    <div id="flashcard" style="border:2px solid var(--line);border-radius:18px;padding:36px 24px;min-height:220px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;background:#f8fafc;">
+        <small id="cardSide" style="color:var(--brand);font-weight:700;text-transform:uppercase;">Câu hỏi</small>
+        <h2 id="cardText" style="margin:12px 0;"></h2>
+        <p id="cardSub" style="color:var(--muted);"></p>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:12px;margin-top:18px;">
+        <button type="button" class="btn btn-soft" id="prevCard">← Thẻ trước</button>
+        <button type="button" class="btn btn-primary" id="flipCard">🔄 Lật thẻ</button>
+        <button type="button" class="btn btn-soft" id="nextCard">Thẻ sau →</button>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    (() => {
+        const cards = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            questions.Select(q => new {
+                front = q.Content,
+                back = q.Options.FirstOrDefault(o => o.IsCorrect)?.Text ?? "",
+                explanation = q.Explanation ?? ""
+            })
+        ));
+        let idx = 0, flipped = false;
+        const side = document.getElementById("cardSide");
+        const text = document.getElementById("cardText");
+        const sub = document.getElementById("cardSub");
+        const counter = document.getElementById("cardCounter");
+
+        function render() {
+            const c = cards[idx];
+            counter.textContent = `Thẻ ${idx + 1} / ${cards.length}`;
+            if (!flipped) {
+                side.textContent = "Câu hỏi";
+                text.textContent = c.front;
+                sub.textContent = "Bấm vào thẻ để xem đáp án";
+            } else {
+                side.textContent = "Đáp án đúng";
+                text.textContent = c.back;
+                sub.textContent = c.explanation;
+            }
+        }
+        document.getElementById("flashcard").addEventListener("click", () => { flipped = !flipped; render(); });
+        document.getElementById("flipCard").addEventListener("click", () => { flipped = !flipped; render(); });
+        document.getElementById("prevCard").addEventListener("click", () => { idx = (idx - 1 + cards.length) % cards.length; flipped = false; render(); });
+        document.getElementById("nextCard").addEventListener("click", () => { idx = (idx + 1) % cards.length; flipped = false; render(); });
+        render();
+    })();
+</script>
+}
+

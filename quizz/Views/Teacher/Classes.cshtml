@@ -1,0 +1,32 @@
+﻿@model IEnumerable<quizz.Models.Classroom>
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Quản lý lớp học";
+}
+
+<div class="card">
+    <h2>Tạo lớp học mới</h2>
+    <form asp-action="CreateClass" method="post" class="form-grid" style="margin-top:12px;">
+        @Html.AntiForgeryToken()
+        <label class="field"><span>Tên lớp</span><input type="text" name="name" placeholder="Ví dụ: CNTT-K19A" required /></label>
+        <label class="field"><span>Mô tả</span><input type="text" name="description" placeholder="Mô tả môn học / lớp…" /></label>
+        <div class="full"><button type="submit" class="btn btn-primary">Tạo lớp &amp; sinh mã tham gia</button></div>
+    </form>
+</div>
+
+<div class="cards-grid">
+    @foreach (var c in Model)
+    {
+        <div class="item-card">
+            <h3>@c.Name</h3>
+            <p>@(c.Description ?? "Lớp học CardNest")</p>
+            <div class="meta">
+                <span>🔑 Mã lớp: <strong>@c.JoinCode</strong></span>
+                <span>🧑‍🎓 @c.Members.Count học sinh</span>
+                <span>📝 @c.Assignments.Count bài giao</span>
+            </div>
+            <a asp-action="ClassDetails" asp-route-id="@c.Id" class="btn btn-primary btn-sm">Chi tiết &amp; Giao bài</a>
+        </div>
+    }
+</div>
+

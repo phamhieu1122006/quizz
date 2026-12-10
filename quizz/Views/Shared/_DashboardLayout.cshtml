@@ -1,0 +1,94 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using quizz.Models
+@inject UserManager<ApplicationUser> UserManager
+@{
+    Layout = "_Layout";
+    var currentUser = await UserManager.GetUserAsync(User);
+    var displayName = currentUser?.FullName ?? User.Identity?.Name ?? "Người dùng";
+    var isTeacher = User.IsInRole("Teacher");
+    var roleLabel = isTeacher ? "Giáo viên" : "Học sinh";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+}
+
+<main class="main-content">
+    <div class="breadcrumb-area breadcrumb-height" data-bg-image="/assets/images/breadcrumb/bg/1-1-1920x373.jpg" style="background-image:url('/assets/images/breadcrumb/bg/1-1-1920x373.jpg');">
+        <div class="container h-100">
+            <div class="row h-100">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-item">
+                        <h2 class="breadcrumb-heading">@ViewData["Title"]</h2>
+                        <ul>
+                            <li><a asp-controller="Home" asp-action="Index">Trang chủ <i class="pe-7s-angle-right"></i></a></li>
+                            <li>@roleLabel · @displayName</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="account-page-area section-space-y-axis-100">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <ul class="nav myaccount-tab-trigger" role="tablist">
+                        @if (isTeacher)
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Teacher" asp-action="Index" class="nav-link @(currentAction == "Index" ? "active" : "")">🏠 Tổng quan GV</a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-controller="Teacher" asp-action="Classes" class="nav-link @(currentAction == "Classes" || currentAction == "ClassDetails" ? "active" : "")">👥 Quản lý lớp học</a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-controller="Teacher" asp-action="Decks" class="nav-link @(currentAction == "Decks" || currentAction == "EditDeck" ? "active" : "")">📝 Bộ đề &amp; Giao bài</a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-controller="Teacher" asp-action="Results" class="nav-link @(currentAction == "Results" ? "active" : "")">📊 Kết quả học sinh</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Student" asp-action="Index" class="nav-link @(currentAction == "Index" ? "active" : "")">🏠 Trang chủ học tập</a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-controller="Student" asp-action="Classes" class="nav-link @(currentAction == "Classes" ? "active" : "")">🏫 Lớp học của tôi</a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-controller="Student" asp-action="Decks" class="nav-link @(currentAction == "Decks" || currentAction == "Practice" ? "active" : "")">📚 Luyện tập &amp; Bài thi</a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-controller="Student" asp-action="History" class="nav-link @(currentAction == "History" || currentAction == "ExamResult" ? "active" : "")">📜 Lịch sử &amp; Huy hiệu</a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="nav-link w-100 text-start border-0 bg-transparent text-danger">🚪 Đăng xuất</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-9 pt-6 pt-lg-0">
+                    <div class="myaccount-tab-content p-4 border rounded bg-white">
+                        @if (TempData["Success"] != null)
+                        {
+                            <div class="alert alert-success">@TempData["Success"]</div>
+                        }
+                        @if (TempData["Error"] != null)
+                        {
+                            <div class="alert alert-danger">@TempData["Error"]</div>
+                        }
+                        @RenderBody()
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

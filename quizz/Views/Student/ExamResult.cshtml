@@ -1,0 +1,55 @@
+﻿@model quizz.Models.ExamAttempt
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Kết quả bài thi";
+}
+
+<div class="card welcome">
+    <h2>Kết quả: @(Model.Deck?.Title ?? "Bài thi")</h2>
+    <p>Bạn trả lời đúng <strong>@Model.CorrectCount / @Model.TotalQuestions</strong> câu · Điểm số: <strong>@Model.Score / 10</strong> · Nhận được <strong>+@Model.EarnedXp XP</strong> ⚡</p>
+</div>
+
+<div class="card">
+    <div class="card-head">
+        <h2>Chi tiết đáp án</h2>
+        <div class="actions">
+            <a asp-action="History" class="btn btn-soft btn-sm">Lịch sử &amp; Huy hiệu</a>
+            <a asp-action="Decks" class="btn btn-primary btn-sm">Làm bài khác</a>
+        </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:12px;">
+        @foreach (var ans in Model.Answers)
+        {
+            var q = ans.Question!;
+            var correctOpt = q.Options.FirstOrDefault(o => o.IsCorrect);
+            <div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:@(ans.IsCorrect ? "#f0fdf4" : "#fef2f2");">
+                <strong>@q.Content</strong>
+                <div style="font-size:13px;margin-top:6px;">
+                    Bạn chọn: <strong>@(ans.SelectedOption?.Text ?? "Chưa chọn")</strong>
+                    <span class="tag @(ans.IsCorrect ? "ok" : "bad")" style="margin-left:8px;">@(ans.IsCorrect ? "Đúng" : "Sai")</span>
+                </div>
+                @if (!ans.IsCorrect && correctOpt != null)
+                {
+                    <div style="font-size:13px;color:var(--ok);margin-top:4px;">Đáp án đúng: <strong>@correctOpt.Text</strong></div>
+                }
+                @if (!string.IsNullOrEmpty(q.Explanation))
+                {
+                    <div style="font-size:12px;color:var(--muted);margin-top:4px;">💡 @q.Explanation</div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <h2>Báo lỗi câu hỏi / bộ đề</h2>
+    <form asp-action="ReportError" method="post" class="form-grid" style="margin-top:10px;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="deckId" value="@Model.DeckId" />
+        <label class="field"><span>Tiêu đề lỗi</span><input type="text" name="title" placeholder="Ví dụ: Đáp án câu 2 chưa chính xác" required /></label>
+        <label class="field"><span>Mô tả chi tiết</span><input type="text" name="description" placeholder="Nhập mô tả để Admin kiểm tra…" required /></label>
+        <div class="full"><button type="submit" class="btn btn-soft">🚩 Gửi báo lỗi</button></div>
+    </form>
+</div>
+
